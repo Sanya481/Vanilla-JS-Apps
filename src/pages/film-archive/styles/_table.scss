@@ -55,7 +55,6 @@
     }
   }
 
-  // Стили для статуса просмотра
   .status {
     display: inline-block;
     padding: 0.3rem 0.8rem;
@@ -78,13 +77,11 @@
     }
   }
 
-  // Контейнер для кнопок
   .actions {
     display: flex;
     gap: 0.5rem;
   }
 
-  // Стили для кнопок
   .btn {
     padding: 0.5rem 1rem;
     border: none;
@@ -130,7 +127,6 @@
   }
 }
 
-// Темная тема
 [data-theme='dark'] {
   .table-container {
     background: #2d3748;
@@ -195,7 +191,6 @@
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .table-container {
     border-radius: 8px;
@@ -226,7 +221,6 @@
   }
 }
 
-// Состояние пустой таблицы
 .films-table tbody:empty::after {
   content: 'Фильмы не добавлены';
   display: block;
@@ -242,7 +236,6 @@
 }
 
 .films-table {
-  // Стили для ячеек
   &__cell {
     &--title {
       font-weight: 600;
@@ -268,7 +261,6 @@
   }
 }
 
-// Стили для статуса
 .status {
   display: inline-block;
   padding: 0.3rem 0.8rem;
@@ -291,7 +283,6 @@
   }
 }
 
-// Стили для кнопок
 .btn {
   padding: 0.5rem 1rem;
   border: none;
@@ -325,14 +316,12 @@
   }
 }
 
-// Контейнер для кнопок
 .actions {
   display: flex;
   gap: 0.5rem;
   justify-content: center;
 }
 
-// Темная тема
 [data-theme='dark'] {
   .films-table {
     &__cell {
@@ -383,7 +372,6 @@
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .actions {
     flex-direction: column;

@@ -13,12 +13,14 @@ $focus-blue: #0066cc;
   padding: 2rem;
   overflow: hidden;
   transition: all 0.4s ease;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4),
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.4),
     inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
+    box-shadow:
+      0 15px 35px rgba(0, 0, 0, 0.6),
       0 0 30px rgba(255, 255, 255, 0.1);
 
     .card-lens-flare {
@@ -186,7 +188,8 @@ $focus-blue: #0066cc;
     transform: translate(-50%, -50%);
     width: 20px;
     height: 20px;
-    background: radial-gradient(circle, transparent 30%, $gold-accent 30%),
+    background:
+      radial-gradient(circle, transparent 30%, $gold-accent 30%),
       repeating-conic-gradient(
         from 0deg,
         $camera-black 0deg 10deg,
@@ -197,7 +200,6 @@ $focus-blue: #0066cc;
   }
 }
 
-/* Анимации */
 @keyframes flash {
   0%,
   95%,

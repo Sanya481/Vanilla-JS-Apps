@@ -212,7 +212,6 @@ $warning-yellow: #ffd700;
   opacity: 0.1;
 }
 
-/* Анимации */
 @keyframes lift {
   0%,
   100% {
@@ -226,13 +225,11 @@ $warning-yellow: #ffd700;
   }
 }
 
-/* Дополнительные индустриальные элементы */
 .industrial-text {
   font-family: 'Courier New', monospace;
   font-weight: bold;
 }
 
-/* Адаптивность */
 @media (max-width: 768px) {
   .warehouse-theme {
     padding: 1.5rem;

@@ -2,6 +2,35 @@ import formatCardNumber from './utils'
 import './styles/main.scss'
 import '@scss/main.scss'
 
+// 🎵 СИНТЕЗАТОР ЗВУКА (Web Audio API)
+// Генерирует короткий цифровой тон без внешних файлов
+const playCyberSound = () => {
+  // Создаём аудио-контекст (совместимость с Safari)
+  const AudioContext = window.AudioContext || window.webkitAudioContext
+  if (!AudioContext) return
+
+  const ctx = new AudioContext()
+  const osc = ctx.createOscillator()
+  const gain = ctx.createGain()
+
+  // Настройка осциллятора (тип волны "sine" даёт мягкий электронный звук)
+  osc.type = 'sine'
+  osc.frequency.setValueAtTime(880, ctx.currentTime) // Старт на высокой частоте
+  osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.15) // Плавное падение
+
+  // Настройка громкости (чтобы звук не был резким)
+  gain.gain.setValueAtTime(0.1, ctx.currentTime)
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15)
+
+  // Соединяем узлы: Осциллятор -> Громкость -> Выход
+  osc.connect(gain)
+  gain.connect(ctx.destination)
+
+  // Запускаем и останавливаем через 150мс
+  osc.start()
+  osc.stop(ctx.currentTime + 0.15)
+}
+
 // цвета для корпораций
 const corpColors = {
   arasaka: {
@@ -68,6 +97,9 @@ if (document.querySelector('[data-cyber-card-app]')) {
         // Обновляем цвет сканера
         elements.qrScanline.style.background = corpColors[corp].secondary
 
+        // 🎵 ВОСПРОИЗВОДИМ ЗВУК ПРИ СМЕНЕ КОРПОРАЦИИ
+        playCyberSound()
+
         // Глитч-эффект
         elements.visualCard.style.animation = 'glitch 0.5s linear'
         setTimeout(() => (elements.visualCard.style.animation = ''), 500)
@@ -91,93 +123,4 @@ if (document.querySelector('[data-cyber-card-app]')) {
   elements.cyberForm.addEventListener('change', handlers.handleChange)
   elements.cyberForm.addEventListener('focus', handlers.handleFocusBlur, true)
   elements.cyberForm.addEventListener('blur', handlers.handleFocusBlur, true)
-
-  // // Имя
-  // const handleInputName = (evt, el) => {
-  //   const nameVisualCard = evt.target.value.trim()
-  //   el.textContent = nameVisualCard
-
-  //   if (cardInputFieldName.value === '') {
-  //     el.textContent = cardInputFieldName.placeholder
-  //   }
-  // }
-
-  // // Номер
-  // const handleInputNumber = (evt, el) => {
-  //   console.log(evt.target.value)
-  //   const nameVisualCard = evt.target.value.trim()
-  //   el.textContent = formatCardNumber(nameVisualCard)
-  //   console.log(cardInputFieldNumber.placeholder)
-
-  //   if (cardInputFieldNumber.value === '') {
-  //     el.textContent = cardInputFieldNumber.placeholder
-  //   }
-  // }
-
-  // // Корпорация
-  // const handleChangeCorp = (evt) => {
-  //   const corpVisualCard = evt.target.value
-  //   cyberVisualCorp.textContent = corpVisualCard
-
-  //   console.log(evt.target.value)
-  // }
-
-  // // Цвет
-  // const handleChangeColor = (evt) => {
-  //   const corpVisualCard = evt.target.value
-  //   cyberVisualCard.style.background = corpVisualCard
-
-  //   console.log(evt.target.value)
-  // }
-
-  // // Универсальная функция для управления классами
-  // const toggleFocusClasses = (wrapper, card, isFocused) => {
-  //   const wrapperField = wrapper.closest('[data-glitch]')
-  //   wrapperField.classList.toggle('cyber-input--focused', isFocused)
-  //   card.classList.toggle('active-input', isFocused)
-  // }
-
-  // // Имя
-  // cardInputFieldName.addEventListener('input', (evt) =>
-  //   handleInputName(evt, cardName),
-  // )
-  // cardInputFieldName.addEventListener(
-  //   'focus',
-  //   () => toggleFocusClasses(cardInputFieldName, cyberVisualCard, true),
-  //   true,
-  // )
-  // cardInputFieldName.addEventListener(
-  //   'blur',
-  //   () => toggleFocusClasses(cardInputFieldName, cyberVisualCard, false),
-  //   true,
-  // )
-
-  // // Номер
-  // cardInputFieldNumber.addEventListener('input', (evt) =>
-  //   handleInputNumber(evt, cardNumber),
-  // )
-  // cardInputFieldNumber.addEventListener('focus', () =>
-  //   toggleFocusClasses(cardInputFieldNumber, cyberVisualCard, true),
-  // )
-  // cardInputFieldNumber.addEventListener('blur', () =>
-  //   toggleFocusClasses(cardInputFieldNumber, cyberVisualCard, false),
-  // )
-
-  // // Корпорация
-  // cyberCardCorp.addEventListener('change', handleChangeCorp)
-  // cyberCardCorp.addEventListener('focus', () =>
-  //   toggleFocusClasses(cyberCardCorp, cyberVisualCard, true),
-  // )
-  // cyberCardCorp.addEventListener('blur', () =>
-  //   toggleFocusClasses(cyberCardCorp, cyberVisualCard, false),
-  // )
-
-  // // Цвет
-  // cyberCardColor.addEventListener('change', handleChangeColor)
-  // cyberCardColor.addEventListener('focus', () =>
-  //   toggleFocusClasses(cyberCardColor, cyberVisualCard, true),
-  // )
-  // cyberCardColor.addEventListener('blur', () =>
-  //   toggleFocusClasses(cyberCardColor, cyberVisualCard, false),
-  // )
 }

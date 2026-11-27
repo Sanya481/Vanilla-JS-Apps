@@ -1,15 +1,14 @@
-import './gallery-modal';
 import './styles/main.scss'
 import '@scss/main.scss'
 
 if (document.querySelector('[data-gallery-list]')) {
   const galleryList = document.querySelector('[data-gallery-list]')
-
   const galleryModal = document.querySelector('[data-gallery-modal]')
   const galleryModalContent = galleryModal.querySelector(
     '[data-gallery-modal-content]',
   )
 
+  // Закрытие по Escape
   const onEscKeyPress = (evt) => {
     if (evt.key === 'Escape') {
       galleryModal.setAttribute('aria-hidden', true)
@@ -18,9 +17,11 @@ if (document.querySelector('[data-gallery-list]')) {
     }
   }
 
+  // Закрытие по клику вне контента или на крестик
   const onCloseModalGallery = (evt) => {
     const isCloseBtn = evt.target.closest('[data-gallery-modal-close]')
     const isOutsideClick = !galleryModalContent.contains(evt.target)
+
     if (isCloseBtn || isOutsideClick) {
       galleryModal.setAttribute('aria-hidden', true)
       document.body.style.overflow = ''
@@ -31,6 +32,7 @@ if (document.querySelector('[data-gallery-list]')) {
     }
   }
 
+  // Открытие модалки
   const openModalGallery = (srcPath) => {
     galleryModal.setAttribute('aria-hidden', false)
     document.body.style.overflow = 'hidden'
@@ -42,12 +44,19 @@ if (document.querySelector('[data-gallery-list]')) {
 
   const onClickPhoto = (evt) => {
     evt.stopPropagation()
-    const photo = evt.target.closest('.gallery-card')
-    if (photo) {
-      const imgSrc = photo.querySelector('img').src
-      openModalGallery(imgSrc)      
+
+    // Ищем саму кнопку .gallery-card__trigger
+    const triggerBtn = evt.target.closest('.gallery-card__trigger')
+
+    if (triggerBtn) {
+      // Берём картинку внутри этой кнопки
+      const img = triggerBtn.querySelector('img')
+      if (img) {
+        openModalGallery(img.src)
+      }
     }
   }
 
+  // Делегируем клик на весь список
   galleryList.addEventListener('click', onClickPhoto)
 }

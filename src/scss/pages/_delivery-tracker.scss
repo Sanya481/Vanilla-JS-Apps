@@ -5,7 +5,8 @@
   border-radius: 16px;
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  box-shadow: 0 0 20px rgba(74, 144, 226, 0.1),
+  box-shadow:
+    0 0 20px rgba(74, 144, 226, 0.1),
     inset 0 0 30px rgba(74, 144, 226, 0.05);
 
   // Анимированная линия маршрута
@@ -28,8 +29,10 @@
 
   &:hover {
     transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 15px 40px rgba(74, 144, 226, 0.2),
-      0 0 50px rgba(0, 212, 255, 0.3), inset 0 0 40px rgba(74, 144, 226, 0.1);
+    box-shadow:
+      0 15px 40px rgba(74, 144, 226, 0.2),
+      0 0 50px rgba(0, 212, 255, 0.3),
+      inset 0 0 40px rgba(74, 144, 226, 0.1);
 
     .delivery-route-line::before {
       transform: translateX(100%);
@@ -53,10 +56,8 @@
   right: 0;
   bottom: 0;
   opacity: 0.03;
-  background-image: linear-gradient(
-      rgba(74, 144, 226, 0.3) 1px,
-      transparent 1px
-    ),
+  background-image:
+    linear-gradient(rgba(74, 144, 226, 0.3) 1px, transparent 1px),
     linear-gradient(90deg, rgba(74, 144, 226, 0.3) 1px, transparent 1px);
   background-size: 20px 20px;
 }
@@ -213,7 +214,6 @@
   }
 }
 
-// Анимации
 @keyframes deliveryRoute {
   0% {
     left: -100%;
@@ -231,7 +231,9 @@
   }
   50% {
     transform: scale(1.1);
-    text-shadow: 0 0 30px #4a90e2, 0 0 40px #00d4ff;
+    text-shadow:
+      0 0 30px #4a90e2,
+      0 0 40px #00d4ff;
   }
 }
 
@@ -247,7 +249,6 @@
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .delivery-tracker-card {
     margin: 1rem;

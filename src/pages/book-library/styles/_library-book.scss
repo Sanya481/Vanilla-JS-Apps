@@ -57,7 +57,9 @@ $transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     right: 0;
     bottom: 0;
     opacity: 0;
-    transition: opacity $transition, background $transition;
+    transition:
+      opacity $transition,
+      background $transition;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -76,7 +78,9 @@ $transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform $transition, background $transition;
+    transition:
+      transform $transition,
+      background $transition;
     pointer-events: auto;
 
     &:hover {

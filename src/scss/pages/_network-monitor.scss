@@ -238,7 +238,6 @@
   }
 }
 
-// Глитч-эффект при загрузке
 @keyframes glitch {
   0% {
     transform: translate(0);
@@ -264,7 +263,6 @@
   animation: glitch 0.3s ease;
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .magic-card {
     margin: 1rem;
@@ -314,7 +312,6 @@
   }
 }
 
-// Темная тема для карточки
 [data-theme='dark'] .magic-card {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
   border-color: #e94560;

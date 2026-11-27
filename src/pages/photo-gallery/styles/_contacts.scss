@@ -43,8 +43,6 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 }
 
-//
-/* Базовые стили */
 .popup {
   position: fixed;
   top: 0;
@@ -58,7 +56,9 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.4s ease, visibility 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
 }
 
 .popup--active {
@@ -136,7 +136,6 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   transform: translateY(-1px);
 }
 
-/* Анимации */
 @keyframes float {
   0%,
   100% {
@@ -147,7 +146,6 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 }
 
-/* Адаптивность */
 @media (max-width: 768px) {
   .popup__container {
     padding: 30px 20px;

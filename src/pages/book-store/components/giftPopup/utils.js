@@ -1,7 +1,7 @@
 // Функция для добавления стилей
 export function addCloudPopupStyles() {
   if (document.getElementById('cloud-popup-styles')) return;
-  
+
   const styles = `
     .cloudPopup {
       position: fixed;
@@ -231,7 +231,7 @@ export function addCloudPopupStyles() {
       }
     }
   `;
-  
+
   const styleElement = document.createElement('style');
   styleElement.id = 'cloud-popup-styles';
   styleElement.textContent = styles;
@@ -246,7 +246,8 @@ export const giftArr = [
       <text x="30" y="38" text-anchor="middle" fill="white" font-size="16" font-weight="bold">20%</text>
       <path d="M15 15L45 45" stroke="#EE5A24" stroke-width="2" stroke-linecap="round"/>
     </svg>`,
-    description: 'Отличный старт для новых читателей! Выберите любую книгу и получите скидку 20% на первый заказ.'
+    description:
+      'Отличный старт для новых читателей! Выберите любую книгу и получите скидку 20% на первый заказ.',
   },
   {
     title: 'Скидка 10% на всё!',
@@ -255,7 +256,8 @@ export const giftArr = [
       <text x="30" y="38" text-anchor="middle" fill="white" font-size="18" font-weight="bold">10%</text>
       <circle cx="30" cy="30" r="20" fill="none" stroke="#764ba2" stroke-width="2" stroke-dasharray="5,3"/>
     </svg>`,
-    description: 'Не упустите возможность сэкономить! Действует на все книги, включая новинки и бестселлеры.'
+    description:
+      'Не упустите возможность сэкономить! Действует на все книги, включая новинки и бестселлеры.',
   },
   {
     title: 'Подарок при первой покупке в нашем магазине!',
@@ -264,7 +266,8 @@ export const giftArr = [
       <circle cx="30" cy="30" r="8" fill="#FF6B6B"/>
       <path d="M25 25L35 35M35 25L25 35" stroke="white" stroke-width="2" stroke-linecap="round"/>
     </svg>`,
-    description: 'К каждой первой покупке дарим стильный книжный аксессуар на выбор: закладку или обложку для книги.'
+    description:
+      'К каждой первой покупке дарим стильный книжный аксессуар на выбор: закладку или обложку для книги.',
   },
   {
     title: 'Бесплатная доставка для вас!',
@@ -276,7 +279,8 @@ export const giftArr = [
       <path d="M35 15V25H45" stroke="#1A535C" stroke-width="2"/>
       <path d="M20 30H40" stroke="white" stroke-width="2" stroke-linecap="round"/>
     </svg>`,
-    description: 'Заказывайте книги без ограничений по сумме - доставим бесплатно в любой уголок города!'
+    description:
+      'Заказывайте книги без ограничений по сумме - доставим бесплатно в любой уголок города!',
   },
   {
     title: '📚 Особый день книголюбов!',
@@ -287,6 +291,7 @@ export const giftArr = [
       <circle cx="30" cy="30" r="15" fill="none" stroke="#FFEAA7" stroke-width="2" stroke-dasharray="4,4"/>
       <text x="30" y="48" text-anchor="middle" fill="white" font-size="10" font-weight="bold">SALE</text>
     </svg>`,
-    description: 'Особый день для книголюбов! Скидки до 30% на отдельные категории литературы.'
-  }
+    description:
+      'Особый день для книголюбов! Скидки до 30% на отдельные категории литературы.',
+  },
 ];

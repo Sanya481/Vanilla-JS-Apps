@@ -1,28 +1,28 @@
-import './styles/main.scss'
-import '@scss/main.scss'
+import './styles/main.scss';
+import '@scss/main.scss';
 
 const deliveryTrackerList = document.querySelector(
   '[data-delivery-tracker-list]',
-)
+);
 
 // Базовый класс Delivery
 class Delivery {
   constructor(customerName, address, distance) {
-    this.customerName = customerName
-    this.address = address
-    this.distance = distance
+    this.customerName = customerName;
+    this.address = address;
+    this.distance = distance;
   }
 
   // Геттер для расстояния с единицей измерения
   get distanceWithUnit() {
-    return `${this.distance} км`
+    return `${this.distance} км`;
   }
 
   // Геттер для CSS-класса на основе расстояния
   get deliveryClass() {
-    if (this.distance <= 3) return 'delivery-card--short'
-    if (this.distance <= 8) return 'delivery-card--medium'
-    return 'delivery-card--long'
+    if (this.distance <= 3) return 'delivery-card--short';
+    if (this.distance <= 8) return 'delivery-card--medium';
+    return 'delivery-card--long';
   }
 
   // Метод создания HTML-карточки
@@ -41,7 +41,7 @@ class Delivery {
         <button class="delivery-card__action">Принято в доставку</button>
       </div>
     </li>
-    `
+    `;
   }
 }
 
@@ -49,33 +49,33 @@ class Delivery {
 class EditDelivery extends Delivery {
   constructor(customerName, address, distance, status = 'delivery') {
     // Вызываем конструктор родителя с параметрами
-    super(customerName, address, distance)
+    super(customerName, address, distance);
     // Добавляем новое свойство - статус
-    this.status = status
+    this.status = status;
   }
 
   static getTotalDistance(deliveries, excludedStatus = 'canceled') {
     return deliveries
       .filter((delivery) => delivery.status !== excludedStatus)
-      .reduce((sum, delivery) => sum + delivery.distance, 0)
+      .reduce((sum, delivery) => sum + delivery.distance, 0);
   }
 
   // Переопределяем геттер deliveryClass
   get deliveryClass() {
-    const parentClass = super.deliveryClass
+    const parentClass = super.deliveryClass;
 
     // Добавляем класс в зависимости от статуса
     if (this.status === 'delivered')
-      return `${parentClass} delivery-card--delivered`
+      return `${parentClass} delivery-card--delivered`;
     if (this.status === 'canceled')
-      return `${parentClass} delivery-card--canceled`
-    return `${parentClass} delivery-card--delivery`
+      return `${parentClass} delivery-card--canceled`;
+    return `${parentClass} delivery-card--delivery`;
   }
 
   openEditModal() {
     // 1. Удаляем старую модалку
-    const oldModal = document.querySelector('.modal-overlay')
-    if (oldModal) oldModal.remove()
+    const oldModal = document.querySelector('.modal-overlay');
+    if (oldModal) oldModal.remove();
 
     // 2. Создаем modalHTML
     const modalHTML = `
@@ -147,69 +147,69 @@ class EditDelivery extends Delivery {
         </form>
       </div>
     </div>
-  `.trim()
+  `.trim();
 
-    const range = document.createRange()
-    const fragment = range.createContextualFragment(modalHTML)
-    const modalElement = fragment.firstElementChild
-    document.body.appendChild(fragment)
+    const range = document.createRange();
+    const fragment = range.createContextualFragment(modalHTML);
+    const modalElement = fragment.firstElementChild;
+    document.body.appendChild(fragment);
 
-    this.setupModalEvents(modalElement)
+    this.setupModalEvents(modalElement);
   }
 
   setupModalEvents(modalElement) {
-    const closeBtn = modalElement.querySelector('.modal__close')
-    const cancelBtn = modalElement.querySelector('.modal__cancel')
-    const overlay = modalElement
+    const closeBtn = modalElement.querySelector('.modal__close');
+    const cancelBtn = modalElement.querySelector('.modal__cancel');
+    const overlay = modalElement;
 
     const closeModal = () => {
-      modalElement.remove()
-    }
+      modalElement.remove();
+    };
 
-    closeBtn.addEventListener('click', closeModal)
-    cancelBtn.addEventListener('click', closeModal)
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) {
-        closeModal()
+        closeModal();
       }
-    })
+    });
 
-    const form = modalElement.querySelector('#editForm')
+    const form = modalElement.querySelector('#editForm');
     form.addEventListener('submit', (evt) => {
-      evt.preventDefault()
+      evt.preventDefault();
       // 1. Получаем FormData
-      const formData = new FormData(form)
+      const formData = new FormData(form);
       // 3. Преобразуем в объект
-      const data = Object.fromEntries(formData)
-      console.log('data', data)
+      const data = Object.fromEntries(formData);
+      console.log('data', data);
 
       // Обновляем объект
-      this.customerName = data.customerName
-      this.address = data.address
-      this.distance = Number(data.distance)
-      this.status = data.status
+      this.customerName = data.customerName;
+      this.address = data.address;
+      this.distance = Number(data.distance);
+      this.status = data.status;
 
       // 3. Находим индекс
-      const index = deliveryArr.findIndex((delivery) => delivery === this)
+      const index = deliveryArr.findIndex((delivery) => delivery === this);
       // 4. Находим карточку
-      const cardElement = document.querySelector(`[data-index='${index}']`)
+      const cardElement = document.querySelector(`[data-index='${index}']`);
 
       if (cardElement) {
         // 5. Обновляем карточку
-        cardElement.outerHTML = this.createCard(index)
+        cardElement.outerHTML = this.createCard(index);
 
         // 6. Находим НОВУЮ карточку (после замены)
-        const newCard = document.querySelector(`[data-index='${index}']`)
+        const newCard = document.querySelector(`[data-index='${index}']`);
 
         // 7. Вешаем обработчик на новую кнопку
-        const editBtn = newCard.querySelector('.delivery-card__action--edit')
+        const editBtn = newCard.querySelector('.delivery-card__action--edit');
         editBtn.addEventListener('click', () => {
-          deliveryArr[index].openEditModal()
-        })
+          deliveryArr[index].openEditModal();
+        });
       }
 
-      closeModal()
-    })
+      closeModal();
+    });
   }
 }
 
@@ -217,56 +217,58 @@ const deliveryArr = [
   new EditDelivery('Ольга', 'ул. Вымыслов, д. 12', 8, 'delivered'),
   new EditDelivery('Дмитрий', 'ул. Задачная, д. 7', 5, 'canceled'),
   new EditDelivery('Оля', 'ул. Ткачей, д. 43', 10),
-]
+];
 
 const allCards = deliveryArr
   .map((delivery, index) => delivery.createCard(index))
-  .join('')
+  .join('');
 
-deliveryTrackerList.innerHTML = allCards
+deliveryTrackerList.innerHTML = allCards;
 
 const editBtns = deliveryTrackerList.querySelectorAll(
   '.delivery-card__action--edit',
-)
+);
 
 editBtns.forEach((button, index) => {
   button.addEventListener('click', () => {
     // Берем объект из массива по индексу
-    deliveryArr[index].openEditModal()
-  })
-})
+    deliveryArr[index].openEditModal();
+  });
+});
 
-const deliveryCount = document.querySelector('[data-delivery-count]')
-deliveryCount.textContent = deliveryArr.length
+const deliveryCount = document.querySelector('[data-delivery-count]');
+deliveryCount.textContent = deliveryArr.length;
 
 // Рассчёт общего расстояния
-const totalDistanceBtn = document.querySelector('[data-total-distance-btn]')
-const totalDistanceValue = document.querySelector('[data-total-distance]')
-const totalCountBadge = document.querySelector('[data-total-count]')
+const totalDistanceBtn = document.querySelector('[data-total-distance-btn]');
+const totalDistanceValue = document.querySelector('[data-total-distance]');
+const totalCountBadge = document.querySelector('[data-total-count]');
 
 totalDistanceBtn.addEventListener('click', () => {
-  const result = EditDelivery.getTotalDistance(deliveryArr)
-  const activeDeliveries = deliveryArr.filter((delivery) => delivery.status !== 'canceled')
+  const result = EditDelivery.getTotalDistance(deliveryArr);
+  const activeDeliveries = deliveryArr.filter(
+    (delivery) => delivery.status !== 'canceled',
+  );
 
   // Добавляем анимацию
-  totalDistanceValue.classList.remove('updated')
-  void totalDistanceValue.offsetWidth // Триггер перерисовки
-  totalDistanceValue.classList.add('updated')
+  totalDistanceValue.classList.remove('updated');
+  void totalDistanceValue.offsetWidth; // Триггер перерисовки
+  totalDistanceValue.classList.add('updated');
 
   // Обновляем значения
   if (result === 0) {
-    totalDistanceValue.textContent = '0 км'
-    totalDistanceValue.style.color = '#64748b'
+    totalDistanceValue.textContent = '0 км';
+    totalDistanceValue.style.color = '#64748b';
   } else {
-    totalDistanceValue.textContent = `${result} км`
-    totalDistanceValue.style.color = ''
+    totalDistanceValue.textContent = `${result} км`;
+    totalDistanceValue.style.color = '';
   }
 
   // Обновляем бейдж с количеством
-  totalCountBadge.textContent = `Активных доставок: ${activeDeliveries.length}`
+  totalCountBadge.textContent = `Активных доставок: ${activeDeliveries.length}`;
 
   // Убираем анимацию после завершения
   setTimeout(() => {
-    totalDistanceValue.classList.remove('updated')
-  }, 800)
-})
+    totalDistanceValue.classList.remove('updated');
+  }, 800);
+});

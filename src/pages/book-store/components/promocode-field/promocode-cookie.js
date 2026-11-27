@@ -1,21 +1,21 @@
 export const getCookie = () => {
   return document.cookie.split('; ').reduce((acc, item) => {
-    const [name, value] = item.split('=')
-    acc[name] = value
-    return acc
-  }, {})
-}
+    const [name, value] = item.split('=');
+    acc[name] = value;
+    return acc;
+  }, {});
+};
 
 export const setCookie = (name, value, days = 30) => {
   // 1. Создаем объект Date для установки срока жизни
-  const date = new Date()
+  const date = new Date();
   // 2. Устанавливаем дату истечения (текущее время + days дней)
-  date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000)
+  date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
   // 3. Преобразуем дату в строку для куки
-  const expires = `expires=${date.toString()}`
+  const expires = `expires=${date.toString()}`;
   // 4. Формируем полную строку куки
-  document.cookie = `${name}=${value}; ${expires}; path=/`
-}
+  document.cookie = `${name}=${value}; ${expires}; path=/`;
+};
 
 /*
 * 📖 Пошаговое объяснение:
@@ -30,7 +30,7 @@ path=/ - делаем куки доступными на всех страниц
 */
 
 export const removeCookie = (name) => {
-  const expires = 'expires=Thu, 01 Jan 1970 00:00:00 GMT'
+  const expires = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
 
-  document.cokie = `${name}=; ${expires}; path=/`
-}
+  document.cookie = `${name}=; ${expires}; path=/`;
+};

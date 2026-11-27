@@ -5,7 +5,8 @@
   border-radius: 16px;
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.1),
+  box-shadow:
+    0 0 20px rgba(0, 229, 255, 0.1),
     inset 0 0 30px rgba(0, 229, 255, 0.05);
 
   // Уникальное свечение
@@ -187,7 +188,6 @@
   }
 }
 
-// Анимации
 @keyframes neonRotate {
   0% {
     filter: hue-rotate(0deg);
@@ -207,7 +207,6 @@
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .promise-neon {
     margin: 1rem;

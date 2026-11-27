@@ -64,7 +64,6 @@
             border-right: none;
           }
 
-          // Иконки для заголовков
           &[data-sort='name']::before {
             content: '📦 ';
           }
@@ -91,7 +90,6 @@
     }
   }
 
-  // Заголовок таблицы
   &__head {
     .table__header-row {
       @include card-hover;
@@ -105,7 +103,6 @@
     }
   }
 
-  // Тело таблицы
   &__body {
     .table__row {
       transition: all 0.3s ease;
@@ -119,7 +116,6 @@
         background-color: #ffe9dc;
         transform: scale(1.002);
 
-        // Анимация появления иконки погрузчика
         &::after {
           content: '🚜';
           position: absolute;
@@ -212,7 +208,6 @@
   }
 }
 
-// Анимация погрузчика
 @keyframes forkliftDrive {
   0% {
     opacity: 0;
@@ -224,7 +219,6 @@
   }
 }
 
-// Кнопки
 .btn {
   padding: 10px 20px;
   border: none;
@@ -300,7 +294,6 @@
   }
 }
 
-// Сообщение о пустой таблице
 .table__empty {
   text-align: center;
   padding: 60px 40px;
@@ -320,7 +313,6 @@
     opacity: 0.6;
   }
 
-  // Анимированный грузовик
   &::after {
     content: '🚛';
     position: absolute;
@@ -331,7 +323,6 @@
   }
 }
 
-// Анимация прыгающего грузовика
 @keyframes truckBounce {
   0%,
   100% {
@@ -348,7 +339,6 @@
   }
 }
 
-// Контейнер приложения
 #app_warehouse {
   padding: 40px;
   background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
@@ -363,7 +353,6 @@
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .table {
     font-size: 14px;
@@ -394,16 +383,13 @@
   }
 }
 
-// Плавные анимации для всей страницы
 * {
   transition:
     color 0.2s ease,
     background-color 0.2s ease;
 }
 
-// Специальные эффекты
 .warehouse-global {
-  // Тонкая анимация фона
   background: linear-gradient(-45deg, #f7fafc, #edf2f7, #e2e8f0, #f7fafc);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
@@ -421,7 +407,6 @@
   }
 }
 
-// драматичная тряска
 @keyframes crazyShake {
   0% {
     transform: translateX(0);

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -26,7 +26,7 @@
       href="favicon/android-chrome-192x192.png"
     />
     <!-- Для PWA -->
-    <!-- <link rel="manifest" href="site.webmanifest" /> -->    
+    <!-- <link rel="manifest" href="site.webmanifest" /> -->
     <title>Фото галерея | LensArt</title>
   </head>
   <body>
@@ -47,7 +47,11 @@
               </a>
             </li>
             <li class="sidebar__item">
-              <a href="#" class="sidebar__link active" aria-current="page">
+              <a
+                href="./portfolio.html"
+                class="sidebar__link active"
+                aria-current="page"
+              >
                 <span>📷 Фото галерея</span>
               </a>
             </li>
@@ -66,17 +70,17 @@
                 <span>💳 CardCrafter</span>
               </a>
             </li>
-              <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="film-archive.html" class="sidebar__link">
                 <span>🍿 Фильмотека</span>
               </a>
             </li>
-             <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="network-monitor.html" class="sidebar__link">
                 <span>🔌 Мониторинг сети</span>
               </a>
             </li>
-             <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="warehouse.html" class="sidebar__link">
                 <span>🚛 Складской учёт</span>
               </a>
@@ -86,7 +90,7 @@
                 <span>⏱️ Promise-loader</span>
               </a>
             </li>
-            <li class="sidebar__item" >
+            <li class="sidebar__item">
               <a href="delivery-tracker.html" class="sidebar__link">
                 <span>🛵 Трекер доставок</span>
               </a>
@@ -95,7 +99,13 @@
           </ul>
         </nav>
         <div class="sidebar__footer">
-          <button class="theme-toggle" aria-label="Переключить тему">🌓</button>
+          <button
+            type="button"
+            class="theme-toggle"
+            aria-label="Переключить тему"
+          >
+            🌓
+          </button>
         </div>
       </aside>
 
@@ -113,6 +123,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
                 >
                   <path
                     d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -132,6 +143,7 @@
                 </p>
                 <div class="portfolio-header__scroll-hint">
                   <svg
+                    aria-hidden="true"
                     width="24"
                     height="24"
                     viewBox="0 0 24 24"
@@ -160,6 +172,7 @@
 
           <div class="portfolio-header__filter">
             <button
+              type="button"
               class="filter-button filter-button--active"
               data-filter="all"
               aria-pressed="true"
@@ -167,6 +180,7 @@
               <span>Все работы</span>
             </button>
             <button
+              type="button"
               class="filter-button"
               data-filter="nature"
               aria-pressed="false"
@@ -174,6 +188,7 @@
               <span>Природа</span>
             </button>
             <button
+              type="button"
               class="filter-button"
               data-filter="portrait"
               aria-pressed="false"
@@ -181,6 +196,7 @@
               <span>Портреты</span>
             </button>
             <button
+              type="button"
               class="filter-button"
               data-filter="urban"
               aria-pressed="false"
@@ -188,6 +204,7 @@
               <span>Город</span>
             </button>
             <button
+              type="button"
               class="filter-button"
               data-filter="blackwhite"
               aria-pressed="false"
@@ -195,6 +212,7 @@
               <span>Ч/Б</span>
             </button>
             <button
+              type="button"
               class="filter-button"
               data-filter="wedding"
               aria-pressed="false"
@@ -207,200 +225,259 @@
         <!-- Галерея -->
         <div class="portfolio-gallery">
           <ul class="gallery-grid" data-gallery-list>
-            <li
-              class="gallery-card"
-              data-category="nature"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-1.jpeg"
-                alt="Горный пейзаж на закате"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+            <!-- Карточка 1: Природа -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Горный пейзаж на закате"
+                data-category="nature"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-1.jpeg"
+                  alt="Горный пейзаж на закате"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="portrait"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-2.jpeg"
-                alt="Женский портрет в студии"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 2: Портрет -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Женский портрет в студии"
+                data-category="portrait"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-2.jpeg"
+                  alt="Женский портрет в студии"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="urban"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-3.jpeg"
-                alt="Городская улица ночью"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 3: Город -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Городская улица ночью"
+                data-category="urban"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-3.jpeg"
+                  alt="Городская улица ночью"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="nature"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-4.jpeg"
-                alt="Лесной пейзаж утром"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 4: Природа -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Лесной пейзаж утром"
+                data-category="nature"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-4.jpeg"
+                  alt="Лесной пейзаж утром"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="portrait"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-5.jpeg"
-                alt="Мужской портрет на улице"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 5: Портрет -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Мужской портрет на улице"
+                data-category="portrait"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-5.jpeg"
+                  alt="Мужской портрет на улице"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-6.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 6: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-6.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-7.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 7: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-7.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-8.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 8: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-8.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-9.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 9: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-9.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-10.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 10: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-10.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-11.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 11: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-11.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-12.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 12: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-12.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-13.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 13: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-13.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-14.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 14: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-14.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
-            <li
-              class="gallery-card"
-              data-category="blackwhite"
-              tabindex="0"
-              role="button"
-            >
-              <img
-                src="./src/pages/photo-gallery/images/photo-15.jpeg"
-                alt="Черно-белая архитектурная фотография"
-                class="gallery-card__image"
-                loading="lazy"
-              />
+
+            <!-- Карточка 15: Ч/Б -->
+            <li class="gallery-card">
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                aria-label="Открыть фото: Черно-белая архитектура"
+                data-category="blackwhite"
+              >
+                <img
+                  src="./src/pages/photo-gallery/images/photo-15.jpeg"
+                  alt="Черно-белая архитектурная фотография"
+                  class="gallery-card__image"
+                  loading="lazy"
+                />
+              </button>
             </li>
           </ul>
         </div>
@@ -411,13 +488,14 @@
           id="image-modal"
           aria-hidden="true"
           role="dialog"
-          aria-modal="false"
+          aria-modal="true"
           aria-labelledby="gallery-modal-title"
           data-gallery-modal
         >
           <div class="gallery-modal__overlay" tabindex="-1"></div>
           <div class="gallery-modal__content" data-gallery-modal-content>
             <button
+              type="button"
               class="gallery-modal__close"
               aria-label="Закрыть модальное окно"
               data-gallery-modal-close
@@ -428,6 +506,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
                 <path
                   d="M18 6L6 18"
@@ -472,6 +551,7 @@
 
                 <div class="gallery-modal__actions">
                   <button
+                    type="button"
                     class="gallery-modal__download"
                     aria-label="Скачать фото"
                   >
@@ -481,6 +561,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
                     >
                       <path
                         d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15"
@@ -508,6 +589,7 @@
                   </button>
 
                   <button
+                    type="button"
                     class="gallery-modal__fullscreen"
                     aria-label="Полноэкранный режим"
                   >
@@ -517,6 +599,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
                     >
                       <path
                         d="M8 3H5C3.89543 3 3 3.89543 3 5V8"
@@ -553,6 +636,7 @@
             </div>
 
             <button
+              type="button"
               class="gallery-modal__nav gallery-modal__nav--prev"
               aria-label="Предыдущее фото"
             >
@@ -562,6 +646,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
                 <path
                   d="M15 18L9 12L15 6"
@@ -574,6 +659,7 @@
             </button>
 
             <button
+              type="button"
               class="gallery-modal__nav gallery-modal__nav--next"
               aria-label="Следующее фото"
             >
@@ -583,6 +669,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
                 <path
                   d="M9 6L15 12L9 18"

@@ -13,4 +13,4 @@ export const promocodeArr = [
     promocode: 'GIFT',
     gift: 'Подарок в корзине',
   },
-]
+];

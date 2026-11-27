@@ -4,4 +4,4 @@ export const store = {
     isEmpty: true,
     total: 0,
   },
-}
+};

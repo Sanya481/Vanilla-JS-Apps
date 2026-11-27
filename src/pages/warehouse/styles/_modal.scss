@@ -1,11 +1,9 @@
 @use './variables' as *;
 
-// Переменные для модалки
 $modal-backdrop: rgba(0, 0, 0, 0.5);
 $modal-bg: #ffffff;
 $danger-color: #dc3545;
 
-// Модальное окно
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -19,7 +17,6 @@ $danger-color: #dc3545;
   z-index: 1000;
   animation: fadeIn 0.3s ease-out;
 
-  // Анимация появления
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -39,7 +36,6 @@ $danger-color: #dc3545;
   width: 90%;
   animation: slideInUp 0.4s ease-out;
 
-  // Анимация появления модалки
   @keyframes slideInUp {
     from {
       opacity: 0;
@@ -88,7 +84,6 @@ $danger-color: #dc3545;
   }
 }
 
-// Опасная кнопка (удалить)
 .btn--danger {
   background: linear-gradient(135deg, $danger-color, #c82333);
   color: $white;
@@ -109,7 +104,6 @@ $danger-color: #dc3545;
   }
 }
 
-// Адаптивность для мобильных
 @media (max-width: 768px) {
   .modal {
     padding: 20px;

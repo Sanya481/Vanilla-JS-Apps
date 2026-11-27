@@ -1,15 +1,15 @@
-import { promocodeArr } from '../promocode-field/promocode-data.js'
+import { promocodeArr } from '../promocode-field/promocode-data.js';
 import {
   setCookie,
   removeCookie,
   getCookie,
-} from '../promocode-field/promocode-cookie.js'
-import { store } from '../../store.js'
+} from '../promocode-field/promocode-cookie.js';
+import { store } from '../../store.js';
 
-const cartContent = document.querySelector('[data-cart-content]')
-const cartStore = document.querySelector('[data-cart]')
-const cartCheckoutBtn = document.querySelector('[data-cart-checkout-btn]')
-const cartTotalPrice = document.querySelector('[data-cart-total-price]')
+const cartContent = document.querySelector('[data-cart-content]');
+const cartStore = document.querySelector('[data-cart]');
+const cartCheckoutBtn = document.querySelector('[data-cart-checkout-btn]');
+const cartTotalPrice = document.querySelector('[data-cart-total-price]');
 
 // Переменные для промокодов (объявляем здесь, чтобы были доступны в экспортируемых функциях)
 let originalPrice,
@@ -18,18 +18,18 @@ let originalPrice,
   promocodeBtn,
   promocodeBlock,
   promocodeInput,
-  promocodeMessage
+  promocodeMessage;
 
 // Проверяем что корзина существует на странице
 if (cartStore) {
   // ===== ПЕРЕМЕННЫЕ ДЛЯ ПРОМОКОДОВ =====
-  originalPrice = cartTotalPrice?.querySelector('[data-original-price]')
-  finalPrice = cartTotalPrice?.querySelector('[data-final-price]')
-  discountBadge = cartTotalPrice?.querySelector('[data-discount-badge]')
-  promocodeBtn = cartStore.querySelector('[data-promocode-btn]')
-  promocodeBlock = cartStore.querySelector('[data-promocode-block]')
-  promocodeInput = cartStore.querySelector('[data-promocode-input]')
-  promocodeMessage = cartStore.querySelector('[data-promocode-message]')
+  originalPrice = cartTotalPrice?.querySelector('[data-original-price]');
+  finalPrice = cartTotalPrice?.querySelector('[data-final-price]');
+  discountBadge = cartTotalPrice?.querySelector('[data-discount-badge]');
+  promocodeBtn = cartStore.querySelector('[data-promocode-btn]');
+  promocodeBlock = cartStore.querySelector('[data-promocode-block]');
+  promocodeInput = cartStore.querySelector('[data-promocode-input]');
+  promocodeMessage = cartStore.querySelector('[data-promocode-message]');
 
   // ===== ФУНКЦИИ ДЛЯ ПРОМОКОДОВ =====
   const resetPromocodeState = (options = {}) => {
@@ -37,264 +37,264 @@ if (cartStore) {
       resetInput = true,
       resetStyles = true,
       resetPrices = true,
-    } = options
+    } = options;
 
-    if (!promocodeInput || !promocodeBtn) return
+    if (!promocodeInput || !promocodeBtn) return;
 
     if (resetInput) {
-      promocodeInput.disabled = true
-      promocodeBtn.disabled = true
-      promocodeInput.value = ''
+      promocodeInput.disabled = true;
+      promocodeBtn.disabled = true;
+      promocodeInput.value = '';
     }
 
     if (resetStyles && promocodeBlock && promocodeMessage) {
       promocodeBlock.classList.remove(
         'promocode-field--success',
         'promocode-field--error',
-      )
-      promocodeMessage.dataset.status = ''
-      promocodeMessage.hidden = true
+      );
+      promocodeMessage.dataset.status = '';
+      promocodeMessage.hidden = true;
     }
 
     if (resetPrices && originalPrice && discountBadge) {
-      discountBadge.classList.remove('isShow')
-      originalPrice.classList.remove('isChange')
-      discountBadge.hidden = true
-      discountBadge.textContent = ''
-      if (finalPrice) finalPrice.textContent = ''
+      discountBadge.classList.remove('isShow');
+      originalPrice.classList.remove('isChange');
+      discountBadge.hidden = true;
+      discountBadge.textContent = '';
+      if (finalPrice) finalPrice.textContent = '';
     }
-  }
+  };
 
   const validatePromocode = (code, promocodesArr) => {
-    const trimmedCode = code.trim()
-    return promocodesArr.find((el) => el.promocode === trimmedCode)
-  }
+    const trimmedCode = code.trim();
+    return promocodesArr.find((el) => el.promocode === trimmedCode);
+  };
 
   const createMessage = (message, gift = '') => {
-    if (!promocodeMessage) return
+    if (!promocodeMessage) return;
 
-    promocodeMessage.innerHTML = ''
-    const spanEl = document.createElement('span')
-    spanEl.textContent = `${message} ${gift}`
-    promocodeMessage.hidden = false
-    promocodeMessage.appendChild(spanEl)
-  }
+    promocodeMessage.innerHTML = '';
+    const spanEl = document.createElement('span');
+    spanEl.textContent = `${message} ${gift}`;
+    promocodeMessage.hidden = false;
+    promocodeMessage.appendChild(spanEl);
+  };
 
   const showSuccessMessage = (giftText) => {
-    if (!promocodeBlock || !promocodeMessage) return
+    if (!promocodeBlock || !promocodeMessage) return;
 
     promocodeBlock.classList.remove(
       'promocode-field--success',
       'promocode-field--error',
-    )
+    );
 
     resetPromocodeState({
       resetInput: false,
       resetStyles: false,
       resetPrices: true,
-    })
+    });
 
-    createMessage('Промокод применён', giftText)
-    promocodeMessage.dataset.status = 'success'
-    promocodeBlock.classList.add('promocode-field--success')
-  }
+    createMessage('Промокод применён', giftText);
+    promocodeMessage.dataset.status = 'success';
+    promocodeBlock.classList.add('promocode-field--success');
+  };
 
   const showErrorMessage = (errorText) => {
-    if (!promocodeBlock || !promocodeMessage) return
+    if (!promocodeBlock || !promocodeMessage) return;
 
     promocodeBlock.classList.remove(
       'promocode-field--success',
       'promocode-field--error',
-    )
+    );
 
-    createMessage(errorText)
-    promocodeMessage.dataset.status = 'error'
-    promocodeBlock.classList.add('promocode-field--error')
-  }
+    createMessage(errorText);
+    promocodeMessage.dataset.status = 'error';
+    promocodeBlock.classList.add('promocode-field--error');
+  };
 
   const applyDiscount = (discount) => {
-    if (!originalPrice || !finalPrice || !discountBadge) return
+    if (!originalPrice || !finalPrice || !discountBadge) return;
 
     if (!originalPrice.textContent) {
-      originalPrice.textContent = cartTotalPrice.textContent
+      originalPrice.textContent = cartTotalPrice.textContent;
     }
 
-    const cartTotal = +originalPrice.textContent
-    const totalDiscount = cartTotal - (cartTotal * discount) / 100
+    const cartTotal = +originalPrice.textContent;
+    const totalDiscount = cartTotal - (cartTotal * discount) / 100;
 
-    finalPrice.textContent = totalDiscount.toFixed(2)
-    discountBadge.textContent = `${discount}%`
-    discountBadge.classList.add('isShow')
-    originalPrice.classList.add('isChange')
-    discountBadge.hidden = false
-  }
+    finalPrice.textContent = totalDiscount.toFixed(2);
+    discountBadge.textContent = `${discount}%`;
+    discountBadge.classList.add('isShow');
+    originalPrice.classList.add('isChange');
+    discountBadge.hidden = false;
+  };
 
   const applySavedPromocode = () => {
-    if (!document.cookie || store.cart.isEmpty) return
-    if (!promocodeInput || !promocodeBtn) return
+    if (!document.cookie || store.cart.isEmpty) return;
+    if (!promocodeInput || !promocodeBtn) return;
 
-    const cookie = getCookie()
+    const cookie = getCookie();
     if (cookie.promocode) {
       const foundPromocode = promocodeArr.find(
         (item) => item.promocode === cookie.promocode,
-      )
+      );
       if (foundPromocode) {
-        promocodeInput.value = foundPromocode.promocode
-        showSuccessMessage(foundPromocode.gift)
+        promocodeInput.value = foundPromocode.promocode;
+        showSuccessMessage(foundPromocode.gift);
 
         if (foundPromocode.discount) {
-          applyDiscount(foundPromocode.discount)
+          applyDiscount(foundPromocode.discount);
         }
 
-        promocodeInput.disabled = true
-        promocodeBtn.disabled = true
+        promocodeInput.disabled = true;
+        promocodeBtn.disabled = true;
       } else {
-        removeCookie('promocode')
+        removeCookie('promocode');
       }
     }
-  }
+  };
 
   const handlePromocodeCheck = (evt) => {
     // Для клика мыши
-    if (evt.type === 'click' && evt.currentTarget !== promocodeBtn) return
+    if (evt.type === 'click' && evt.currentTarget !== promocodeBtn) return;
     // Для клавиатуры - проверяем Enter
-    if (evt.type === 'keydown' && evt.key !== 'Enter') return
+    if (evt.type === 'keydown' && evt.key !== 'Enter') return;
 
-    if (store.cart.isEmpty) return
-    if (!promocodeInput) return
+    if (store.cart.isEmpty) return;
+    if (!promocodeInput) return;
 
-    const inputValue = promocodeInput.value
-    const foundPromocode = validatePromocode(inputValue, promocodeArr)
+    const inputValue = promocodeInput.value;
+    const foundPromocode = validatePromocode(inputValue, promocodeArr);
 
     if (foundPromocode) {
-      setCookie('promocode', foundPromocode.promocode, 30)
-      showSuccessMessage(foundPromocode.gift)
+      setCookie('promocode', foundPromocode.promocode, 30);
+      showSuccessMessage(foundPromocode.gift);
 
       if (foundPromocode.discount) {
-        applyDiscount(foundPromocode.discount)
+        applyDiscount(foundPromocode.discount);
       }
     } else {
-      showErrorMessage('Такого промокода не существует')
+      showErrorMessage('Такого промокода не существует');
     }
-  }
+  };
 
   const handleEnterKey = (evt) => {
     if (evt.key === 'Enter') {
-      evt.preventDefault()
-      handlePromocodeCheck(evt)
+      evt.preventDefault();
+      handlePromocodeCheck(evt);
       // Переводим фокус на кнопку для доступности
       if (promocodeBtn) {
-        promocodeBtn.focus()
+        promocodeBtn.focus();
       }
     }
-  }
+  };
 
   // Инициализация промокодов
   if (promocodeBtn) {
-    promocodeBtn.addEventListener('click', handlePromocodeCheck)
+    promocodeBtn.addEventListener('click', handlePromocodeCheck);
   }
 
   if (promocodeInput) {
-    promocodeInput.addEventListener('keydown', handleEnterKey)
+    promocodeInput.addEventListener('keydown', handleEnterKey);
   }
 
   // ===== ФУНКЦИИ ДЛЯ КОРЗИНЫ =====
-  let currentCart = []
+  let currentCart = [];
 
   const handleCartActions = (cart) => {
-    if (!cartContent) return
-    currentCart = cart
-    updateCartUI()
-  }
+    if (!cartContent) return;
+    currentCart = cart;
+    updateCartUI();
+  };
 
   const calculateTotalCartPrice = () => {
     return currentCart.reduce((total, book) => {
-      return total + book.book.price * book.quantity
-    }, 0)
-  }
+      return total + book.book.price * book.quantity;
+    }, 0);
+  };
 
   const updateCartUI = () => {
-    if (!cartContent) return
+    if (!cartContent) return;
 
-    const cartItems = cartContent.querySelectorAll('[data-cart-product]')
-    cartItems.forEach((item) => item.remove())
+    const cartItems = cartContent.querySelectorAll('[data-cart-product]');
+    cartItems.forEach((item) => item.remove());
 
-    const totalPrice = calculateTotalCartPrice()
+    const totalPrice = calculateTotalCartPrice();
     if (originalPrice) {
-      originalPrice.textContent = totalPrice.toFixed(2)
+      originalPrice.textContent = totalPrice.toFixed(2);
     }
 
-    store.cart.items = currentCart
-    store.cart.isEmpty = currentCart.length === 0
-    store.cart.total = calculateTotalCartPrice()
+    store.cart.items = currentCart;
+    store.cart.isEmpty = currentCart.length === 0;
+    store.cart.total = calculateTotalCartPrice();
 
     if (store.cart.isEmpty) {
-      cartStore.classList.remove('has-items')
-      if (cartCheckoutBtn) cartCheckoutBtn.disabled = true
-      if (originalPrice) originalPrice.textContent = '0.00'
+      cartStore.classList.remove('has-items');
+      if (cartCheckoutBtn) cartCheckoutBtn.disabled = true;
+      if (originalPrice) originalPrice.textContent = '0.00';
 
       if (promocodeBtn && promocodeInput) {
-        promocodeBtn.disabled = true
-        promocodeInput.disabled = true
+        promocodeBtn.disabled = true;
+        promocodeInput.disabled = true;
       }
 
-      resetPromocodeState()
-      removeCookie('promocode')
+      resetPromocodeState();
+      removeCookie('promocode');
     } else {
-      applySavedPromocode()
+      applySavedPromocode();
 
-      cartStore.classList.add('has-items')
-      if (cartCheckoutBtn) cartCheckoutBtn.disabled = false
+      cartStore.classList.add('has-items');
+      if (cartCheckoutBtn) cartCheckoutBtn.disabled = false;
 
       if (promocodeBtn && promocodeInput) {
-        promocodeBtn.disabled = false
-        promocodeInput.disabled = false
+        promocodeBtn.disabled = false;
+        promocodeInput.disabled = false;
       }
 
       currentCart.forEach((item) => {
-        renderInCart(item)
-      })
+        renderInCart(item);
+      });
     }
-  }
+  };
 
   const handleChangeQuantity = (evt) => {
     const button = evt.target.closest(
       '[data-cart-decrease], [data-cart-increase], [data-cart-remove]',
-    )
+    );
 
-    if (!button) return
+    if (!button) return;
 
-    const cardItem = button.closest('[data-book-id]')
-    const cardItemId = +cardItem.dataset.bookId
+    const cardItem = button.closest('[data-book-id]');
+    const cardItemId = +cardItem.dataset.bookId;
 
     const bookIndex = currentCart.findIndex(
       (item) => item.book.id === cardItemId,
-    )
-    if (bookIndex === -1) return
+    );
+    if (bookIndex === -1) return;
 
     if (button.hasAttribute('data-cart-decrease')) {
       if (currentCart[bookIndex].quantity <= 1) {
-        currentCart.splice(bookIndex, 1)
+        currentCart.splice(bookIndex, 1);
       } else {
-        currentCart[bookIndex].quantity -= 1
+        currentCart[bookIndex].quantity -= 1;
       }
     } else if (button.hasAttribute('data-cart-increase')) {
-      currentCart[bookIndex].quantity += 1
+      currentCart[bookIndex].quantity += 1;
     } else if (button.hasAttribute('data-cart-remove')) {
-      currentCart.splice(bookIndex, 1)
+      currentCart.splice(bookIndex, 1);
     }
 
-    updateCartUI()
-  }
+    updateCartUI();
+  };
 
   const renderInCart = (book) => {
-    const { id, title, author, price, imgSrc } = book.book
-    const totalPrice = price * book.quantity
+    const { id, title, author, price, imgSrc } = book.book;
+    const totalPrice = price * book.quantity;
 
-    const cartProduct = document.createElement('article')
-    cartProduct.className = 'cart-product'
-    cartProduct.dataset.bookId = id
-    cartProduct.dataset.cartProduct = ''
+    const cartProduct = document.createElement('article');
+    cartProduct.className = 'cart-product';
+    cartProduct.dataset.bookId = id;
+    cartProduct.dataset.cartProduct = '';
 
     cartProduct.innerHTML = `
       <div class="cart-product__image-wrapper">
@@ -313,14 +313,14 @@ if (cartStore) {
       </div>
       <div class="cart-product__price">$${totalPrice.toFixed(2)}</div>
       <button class="cart-product__remove-btn" aria-label="Удалить из корзины" data-cart-remove>&times;</button>
-    `
+    `;
 
-    cartContent.appendChild(cartProduct)
-  }
+    cartContent.appendChild(cartProduct);
+  };
 
   // Инициализация корзины
   if (cartContent) {
-    cartContent.addEventListener('click', handleChangeQuantity)
+    cartContent.addEventListener('click', handleChangeQuantity);
   }
 
   // ===== ЭКСПОРТ =====
@@ -329,10 +329,11 @@ if (cartStore) {
     updateCartUI,
     applySavedPromocode,
     resetPromocodeState,
-  }
+  };
 }
 
 // Экспорт для других модулей
-export const handleCartActions = window.cartAPI?.handleCartActions || (() => {})
-export const updateCartUI = window.cartAPI?.updateCartUI || (() => {})
-export default updateCartUI
+export const handleCartActions =
+  window.cartAPI?.handleCartActions || (() => {});
+export const updateCartUI = window.cartAPI?.updateCartUI || (() => {});
+export default updateCartUI;

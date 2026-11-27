@@ -55,10 +55,8 @@ $info: #17a2b8;
     // min-height: 100vh;
 
     background: #121212;
-    background-image: linear-gradient(
-        rgba(108, 92, 231, 0.1) 1px,
-        transparent 1px
-      ),
+    background-image:
+      linear-gradient(rgba(108, 92, 231, 0.1) 1px, transparent 1px),
       linear-gradient(90deg, rgba(108, 92, 231, 0.1) 1px, transparent 1px);
     background-size: 40px 40px;
     animation: gridMove 5s linear infinite;

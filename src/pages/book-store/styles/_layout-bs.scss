@@ -75,7 +75,7 @@
   &__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 2rem 1.5rem; // Увеличиваем вертикальный отступ
+    gap: 2rem 1.5rem;
     padding: 1.5rem 0;
   }
 }

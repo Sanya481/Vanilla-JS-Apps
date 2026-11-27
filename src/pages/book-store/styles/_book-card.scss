@@ -138,7 +138,7 @@
     overflow: hidden;
 
     &::before {
-      content: '📚'; /* Иконка книжки */
+      content: '📚';
       font-size: 1rem;
       display: inline-block;
       transition: transform 0.3s ease;

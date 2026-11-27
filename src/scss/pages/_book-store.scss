@@ -14,12 +14,14 @@ $library-green: #556b2f;
   padding: 1rem;
   overflow: hidden;
   transition: all 0.4s ease;
-  box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2),
+  box-shadow:
+    0 8px 25px rgba(139, 69, 19, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 
   &:hover {
     transform: translateY(-5px) rotate(-0.5deg);
-    box-shadow: 0 15px 35px rgba(139, 69, 19, 0.3),
+    box-shadow:
+      0 15px 35px rgba(139, 69, 19, 0.3),
       0 0 20px rgba(212, 175, 55, 0.2);
 
     .card-pages-decoration::before {
@@ -195,7 +197,6 @@ $library-green: #556b2f;
   }
 }
 
-/* Анимации */
 @keyframes book-float {
   0%,
   100% {

@@ -15,12 +15,14 @@ $ink-black: #1f2937;
   padding: 1rem;
   overflow: hidden;
   transition: all 0.4s ease;
-  box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3),
+  box-shadow:
+    0 8px 25px rgba(139, 69, 19, 0.3),
     inset 0 0 20px rgba(255, 140, 0, 0.1);
 
   &:hover {
     transform: translateY(-5px) rotate(-0.5deg);
-    box-shadow: 0 15px 35px rgba(139, 69, 19, 0.4),
+    box-shadow:
+      0 15px 35px rgba(139, 69, 19, 0.4),
       0 0 25px rgba(255, 140, 0, 0.2);
 
     .card-scroll-decoration::before {
@@ -72,11 +74,8 @@ $ink-black: #1f2937;
   right: 20px;
   width: 50px;
   height: 50px;
-  background: radial-gradient(
-      circle at center,
-      transparent 40%,
-      $shinobi-red 40%
-    ),
+  background:
+    radial-gradient(circle at center, transparent 40%, $shinobi-red 40%),
     repeating-conic-gradient(
       from 0deg,
       $shinobi-red 0deg 15deg,
@@ -132,7 +131,6 @@ $ink-black: #1f2937;
     font-size: 1rem;
     line-height: 1.6;
     margin-bottom: 1rem;
-    // color: $ink-black;
     font-style: italic;
     position: relative;
     padding: 0 20px;
@@ -230,7 +228,6 @@ $ink-black: #1f2937;
   filter: blur(3px);
 }
 
-/* Анимации */
 @keyframes scroll-unroll {
   0%,
   100% {
@@ -252,7 +249,8 @@ $ink-black: #1f2937;
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: radial-gradient(
+  background-image:
+    radial-gradient(
       circle at 20% 30%,
       rgba(255, 255, 255, 0.8) 2px,
       transparent 2px
@@ -262,12 +260,13 @@ $ink-black: #1f2937;
       rgba(255, 255, 255, 0.6) 1px,
       transparent 1px
     );
-  background-size: 50px 50px, 30px 30px;
+  background-size:
+    50px 50px,
+    30px 30px;
   opacity: 0.3;
   pointer-events: none;
 }
 
-/* Адаптивность */
 @media (max-width: 768px) {
   .anime-naruto {
     padding: 1.5rem;

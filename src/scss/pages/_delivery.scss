@@ -13,7 +13,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(transparent 65%, rgba(0, 255, 255, 0.1) 100%),
+    background:
+      linear-gradient(transparent 65%, rgba(0, 255, 255, 0.1) 100%),
       url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="0" y="50" font-family="monospace" font-size="10" fill="%2300ffff" opacity="0.1">01010101010101010101</text></svg>');
     z-index: 0;
   }

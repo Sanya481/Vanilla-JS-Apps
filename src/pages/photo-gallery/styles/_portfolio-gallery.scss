@@ -47,11 +47,10 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
 .content {
   flex-grow: 1;
-  margin-left: 280px; // Отступ для сайдбара
+  margin-left: 280px;
   background-color: $light-gray;
 }
 
-// Сайдбар
 .sidebar {
   width: 280px;
   height: 100vh;
@@ -115,7 +114,6 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 }
 
-// Шапка портфолио
 .portfolio-header {
   background-color: $white;
   padding: 0;
@@ -225,7 +223,6 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 }
 
-// Анимация подсказки прокрутки
 @keyframes bounce {
   0%,
   20%,
@@ -242,7 +239,6 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 }
 
-// Кнопки фильтра
 .filter-button {
   padding: 0.7rem 1.5rem;
   border: none;
@@ -345,7 +341,6 @@ $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 }
 
-// Адаптивность
 @media (max-width: 1024px) {
   .sidebar {
     transform: translateX(-100%);
