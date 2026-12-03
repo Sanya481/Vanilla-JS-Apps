@@ -1,5 +1,5 @@
-import { API_URL, EMAIL } from './constant';
 import { showNotification } from '../../utils/notification/notification';
+import { API_URL, EMAIL } from './constant';
 
 const deleteAllFilmsApi = async () => {
   const response = await fetch(API_URL, {

@@ -1,12 +1,12 @@
 import {
   createBtn,
-  createHead,
   createEmptyMessage,
+  createHead,
   createModal,
 } from './components';
 import { navigate } from './navigate';
-import { getWarehouseData, saveWarehouseData } from './storage';
 import { sortWarehouseData } from './sort';
+import { getWarehouseData, saveWarehouseData } from './storage';
 
 const headTitleTable = [
   { title: 'Название', attribute: { 'data-sort': 'name' } },

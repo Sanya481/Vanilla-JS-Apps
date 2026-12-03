@@ -1,5 +1,5 @@
-import { EMAIL, API_URL } from './constant';
 import { showNotification } from '../../utils/notification/notification';
+import { API_URL, EMAIL } from './constant';
 import { renderFilmsList } from './renderFilm';
 
 const filterControls = document.querySelector('[data-filter-inputs]');
@@ -27,7 +27,7 @@ const buildQueryParams = (filterData) => {
     params.append('genre', filterData.genre?.trim());
   if (filterData.releaseYear)
     params.append('releaseYear', filterData.releaseYear);
-  if (filterData.hasOwnProperty('isWatched')) {
+  if (Object.hasOwn(filterData, 'isWatched')) {
     params.append('isWatched', filterData.isWatched.toString());
   }
 
@@ -73,7 +73,7 @@ const onFilterStatusChange = (evt) => {
       const { isWatched, ...newFilterData } = filterData;
       filterData = newFilterData;
     } else {
-      const isWatched = evt.target.value === 'watched' ? true : false;
+      const isWatched = evt.target.value === 'watched';
       filterData = { ...filterData, isWatched: isWatched };
     }
   }

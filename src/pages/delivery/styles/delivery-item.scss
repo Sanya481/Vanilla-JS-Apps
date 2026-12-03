@@ -9,6 +9,15 @@ $eco-light-gray: #ecf0f1;
 $error-red: #e74c3c;
 $error-light-red: #fadbd8;
 
+.eco-item-badge {
+  background: $eco-light-green;
+  color: $eco-dark-green;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .eco-delivery-item {
   display: flex;
   align-items: center;
@@ -76,15 +85,6 @@ $error-light-red: #fadbd8;
   gap: 12px;
   font-size: 13px;
   color: $eco-gray;
-}
-
-.eco-item-badge {
-  background: $eco-light-green;
-  color: $eco-dark-green;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
 }
 
 .eco-item-details {

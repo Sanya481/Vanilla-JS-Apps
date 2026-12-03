@@ -1,8 +1,8 @@
 import fetchBooks from './api/api';
 import createBookCard from './components/book-card/createCard';
-import changeSortBooks from './components/sort/sort';
-import updateCartUI, { handleCartActions } from './components/cart/cart-item';
+import { handleCartActions } from './components/cart/cart-item';
 import openModal from './components/promo-modal/modal';
+import changeSortBooks from './components/sort/sort';
 
 import './styles/main.scss';
 import '@scss/main.scss';
@@ -17,7 +17,7 @@ if (bookCatalog || cartStore) {
   /**
    * товары в корзине (храним id, quantity и другие данные).
    */
-  let cart = [];
+  const cart = [];
 
   /**
    * текущее количество отображённых элементов (изначально = 6)
@@ -69,14 +69,12 @@ if (bookCatalog || cartStore) {
         fragment.appendChild(card);
       });
       isInitialRender = false;
-      console.log('Первоначальный рендер');
     } else {
       // Добавляем только новые карточки
       const newBooks = cards.slice(visibleItems - ITEMS_PER_LOAD, visibleItems);
       newBooks.forEach((card) => {
         fragment.appendChild(card);
       });
-      console.log('Догрузка элементов');
     }
 
     // Добавляем фрагмент в DOM
@@ -104,11 +102,9 @@ if (bookCatalog || cartStore) {
     if (existingItem) {
       // Если уже есть — увеличиваем количество
       existingItem.quantity += 1;
-      // console.log(' количество', cart)
     } else {
       // Если нет — добавляем новую запись
       cart.push({ book, quantity: 1 });
-      // console.log(' новую запись', cart)
     }
 
     // 3. Обновляем корзину на странице
@@ -178,7 +174,6 @@ if (bookCatalog || cartStore) {
         books[0], // Начальное значение
       );
       openModal(cheapestBook);
-      console.log('cheapestBook', cheapestBook);
     } else if (promoPremiumBtn) {
       // min — текущая книга с минимальной ценой.
       // На каждом шаге сравниваем цену текущей книги (book.price) с min.price.
@@ -188,7 +183,6 @@ if (bookCatalog || cartStore) {
         books[0], // Начальное значение
       );
       openModal(expensiveBook);
-      console.log('expensiveBook', expensiveBook);
     }
   };
 
@@ -202,8 +196,7 @@ if (bookCatalog || cartStore) {
   const sortToggleBtn = sortBlock.querySelector('[data-sort-dropdown]');
 
   const sortBooks = (option) => {
-    console.log('Выбрана опция:', option);
-    let sortedBooks = [...books]; // Создаём копию
+    const sortedBooks = [...books]; // Создаём копию
 
     changeSortBooks(option, sortedBooks);
 
@@ -236,7 +229,7 @@ if (bookCatalog || cartStore) {
       sortDropdownContent.hidden = !sortDropdownContent.hidden;
 
       // Обновляем aria-expanded для доступности
-      const isExpanded = sortDropdownContent.hidden ? false : true;
+      const isExpanded = !sortDropdownContent.hidden;
       sortToggleBtn.setAttribute('aria-expanded', isExpanded);
 
       document.addEventListener('click', onCloseSortBlock);

@@ -302,6 +302,12 @@ $eco-light-gray: #ecf0f1;
   margin-top: 10px;
   box-shadow: 0 4px 0 $eco-dark-green;
 
+  .eco-btn-icon {
+    transition: all 0.3s;
+    display: inline-block;
+    font-size: 24px;
+  }
+
   &:hover {
     background: $eco-dark-green;
     transform: translateY(2px);
@@ -315,12 +321,6 @@ $eco-light-gray: #ecf0f1;
   &:active {
     transform: translateY(4px);
     box-shadow: none;
-  }
-
-  .eco-btn-icon {
-    transition: all 0.3s;
-    display: inline-block;
-    font-size: 24px;
   }
 }
 

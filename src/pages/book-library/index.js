@@ -25,7 +25,7 @@ if (document.querySelector('[data-add-book]')) {
   function renderBooksList(books, container) {
     const fragment = document.createDocumentFragment();
 
-    books.map((book, index) => {
+    books.forEach((book, index) => {
       fragment.appendChild(createLibraryBook(book, index));
     });
 

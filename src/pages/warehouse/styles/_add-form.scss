@@ -132,6 +132,12 @@ header {
 }
 
 .mainPage-navigate {
+  animation:
+    slideInUp 0.6s ease-out 0.4s both,
+    gentlePulse 2s ease-in-out 1.5s;
+}
+
+.mainPage-navigate {
   background: linear-gradient(135deg, rgba($white, 0.9), rgba($white, 0.7));
   color: $primary-color;
   border: 2px solid rgba($primary-color, 0.2);
@@ -224,12 +230,6 @@ header {
   }
 }
 
-.mainPage-navigate {
-  animation:
-    slideInUp 0.6s ease-out 0.4s both,
-    gentlePulse 2s ease-in-out 1.5s;
-}
-
 @media (max-width: 768px) {
   .mainPage-navigate {
     padding: 10px 20px;
@@ -238,27 +238,6 @@ header {
 
     &::before {
       font-size: 1em;
-    }
-  }
-}
-
-.btn-container {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-
-  &:has(.btn:only-child) {
-    .btn {
-      width: 100%;
-    }
-  }
-
-  &:has(.btn:nth-child(2)) {
-    justify-content: space-between;
-
-    .btn {
-      flex: 1;
-      min-width: 0;
     }
   }
 }
@@ -289,6 +268,27 @@ header {
 
   &:active {
     transform: translateY(-1px);
+  }
+}
+
+.btn-container {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+
+  &:has(.btn:only-child) {
+    .btn {
+      width: 100%;
+    }
+  }
+
+  &:has(.btn:nth-child(2)) {
+    justify-content: space-between;
+
+    .btn {
+      flex: 1;
+      min-width: 0;
+    }
   }
 }
 
@@ -332,7 +332,7 @@ header {
     gap: 0.8rem;
 
     .btn {
-      width: 100% !important;
+      width: 100%;
       padding: 12px 20px;
       font-size: 1rem;
     }

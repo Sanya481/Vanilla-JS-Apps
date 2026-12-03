@@ -1,6 +1,6 @@
-import { renderFilmsList } from './renderFilm';
-import { EMAIL } from './constant';
 import { showNotification } from '../../utils/notification/notification';
+import { EMAIL } from './constant';
+import { renderFilmsList } from './renderFilm';
 
 /**
  * Функция загрузки фильмов при открытии страницы

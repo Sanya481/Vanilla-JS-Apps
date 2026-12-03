@@ -1,10 +1,10 @@
 import {
   createBtn,
+  createContainer,
+  createForm,
   createHead,
   createInput,
-  createForm,
   createLoader,
-  createContainer,
 } from './components.js';
 import { navigate } from './navigate.js';
 import { getWarehouseData, saveWarehouseData } from './storage';
@@ -55,14 +55,16 @@ const createFormContent = ({
   form,
   head,
   fields,
-  submitFormBtn: submitFormBtn,
+  submitFormBtn,
   cancelEdit = null,
 }) => {
   const appWarehouse = document.getElementById('app_warehouse');
 
   const containerBtn = createContainer('btn-container');
 
-  fields.forEach((field) => form.appendChild(field.container));
+  fields.forEach((field) => {
+    form.appendChild(field.container);
+  });
   containerBtn.appendChild(submitFormBtn);
 
   if (cancelEdit) containerBtn.appendChild(cancelEdit);

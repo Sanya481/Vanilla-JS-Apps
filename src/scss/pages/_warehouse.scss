@@ -6,6 +6,63 @@ $metal-silver: #b8b8b8;
 $pallet-brown: #8b4513;
 $warning-yellow: #ffd700;
 
+/* Сканирующий луч */
+.card-scanner-beam {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, $safety-orange, transparent);
+  opacity: 0;
+  transition: all 0.6s ease;
+  box-shadow: 0 0 15px $safety-orange;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+
+  .status-badge {
+    background: linear-gradient(135deg, $industrial-blue, #004d99);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    border: 1px solid $metal-silver;
+    position: relative;
+
+    &.forklift-icon::before {
+      content: '🚛';
+      margin-right: 0.3rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .project-link {
+    color: $metal-silver;
+    text-decoration: none;
+    font-weight: 600;
+    font-family: 'Segoe UI', sans-serif;
+    transition: all 0.3s ease;
+    position: relative;
+
+    &::after {
+      content: '→';
+      margin-left: 0.3rem;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover {
+      color: $safety-orange;
+    }
+  }
+}
+
 .warehouse-theme {
   position: relative;
   background: linear-gradient(135deg, $warehouse-gray 0%, #1a1d23 100%);
@@ -37,19 +94,6 @@ $warning-yellow: #ffd700;
       }
     }
   }
-}
-
-/* Сканирующий луч */
-.card-scanner-beam {
-  position: absolute;
-  top: -100%;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, $safety-orange, transparent);
-  opacity: 0;
-  transition: all 0.6s ease;
-  box-shadow: 0 0 15px $safety-orange;
 }
 
 /* Декорация паллеты */
@@ -109,6 +153,7 @@ $warning-yellow: #ffd700;
       font-weight: 600;
       margin-left: 0.5rem;
       letter-spacing: 1px;
+      font-family: 'Courier New', monospace;
     }
   }
 
@@ -118,50 +163,6 @@ $warning-yellow: #ffd700;
     margin-bottom: 1rem;
     color: #e7c77e;
     padding: 0 20px;
-  }
-}
-
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1.5rem;
-
-  .status-badge {
-    background: linear-gradient(135deg, $industrial-blue, #004d99);
-    color: white;
-    padding: 0.4rem 0.8rem;
-    border-radius: 4px;
-    font-weight: 600;
-    font-size: 0.8rem;
-    border: 1px solid $metal-silver;
-    position: relative;
-
-    &.forklift-icon::before {
-      content: '🚛';
-      margin-right: 0.3rem;
-      font-size: 0.9rem;
-    }
-  }
-
-  .project-link {
-    color: $metal-silver;
-    text-decoration: none;
-    font-weight: 600;
-    font-family: 'Segoe UI', sans-serif;
-    transition: all 0.3s ease;
-    position: relative;
-
-    &::after {
-      content: '→';
-      margin-left: 0.3rem;
-      display: inline-block;
-      transition: transform 0.3s ease;
-    }
-
-    &:hover {
-      color: $safety-orange;
-    }
   }
 }
 
@@ -223,11 +224,6 @@ $warning-yellow: #ffd700;
   75% {
     transform: translateY(-3px) rotate(2deg);
   }
-}
-
-.industrial-text {
-  font-family: 'Courier New', monospace;
-  font-weight: bold;
 }
 
 @media (max-width: 768px) {

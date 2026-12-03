@@ -1,5 +1,5 @@
-import { renderFilmsList } from './renderFilm';
 import { API_URL, EMAIL } from './constant';
+import { renderFilmsList } from './renderFilm';
 
 const sortByField = (films, field, direction = 'asc') => {
   return [...films].sort((a, b) => {

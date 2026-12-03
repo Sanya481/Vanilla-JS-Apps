@@ -1,6 +1,6 @@
 import showResultsPopup from './components/results-popup';
-import { validateNameField, validateEmail } from './components/validate-field';
-import { state, DOM } from './constants';
+import { validateEmail, validateNameField } from './components/validate-field';
+import { DOM, state } from './constants';
 import './styles/main.scss';
 import '@scss/main.scss';
 
@@ -35,7 +35,7 @@ if (document.querySelector('[data-game-survey]')) {
   // Шаг назад
   const prevStep = (step) => {
     state.currentStep--;
-    console.log('ШАг назад', state.currentStep);
+
     step.previousElementSibling.classList.add('survey-form__section--active');
     step.classList.remove('survey-form__section--active');
 
@@ -44,8 +44,6 @@ if (document.querySelector('[data-game-survey]')) {
 
   // Шаг вперёд
   const nextStep = (step) => {
-    console.log('Current step before:', state.currentStep);
-
     if (step.querySelector('[data-validate="name"]')) {
       const nameField = step.querySelector('[data-validate="name"]');
       if (!validateNameField(nameField)) return;
@@ -57,7 +55,7 @@ if (document.querySelector('[data-game-survey]')) {
     }
 
     state.currentStep++;
-    console.log('Current step after:', state.currentStep);
+
     step.classList.remove('survey-form__section--active');
     const nextSection = step.nextElementSibling;
     if (nextSection) {
@@ -104,8 +102,6 @@ if (document.querySelector('[data-game-survey]')) {
       skills: skills.length > 0 ? skills : null, // Добавляем массив вручную
     };
 
-    console.log('data', data);
-
     // Далее можно отправить данные на сервер
     // или показать в попапе:
     showResultsPopup(data);
@@ -116,41 +112,3 @@ if (document.querySelector('[data-game-survey]')) {
   gameFieldRating.addEventListener('input', onChangeRange);
   DOM.gameSurvey.addEventListener('submit', onSubmitForm);
 }
-
-/*
- * Событие change срабатывает после потери фокуса полем
-
-*1. Зачем Object.fromEntries(formData.entries())?
-FormData — это специальный объект, который не всегда удобен для работы в JavaScript (например, если нужно просто получить данные формы в виде обычного объекта).
-Метод Object.fromEntries() преобразует список пар [ключ, значение] в обычный объект.
-
-Пример:
-Допустим, форма имеет поля:
-username: "Alice"
-age: "25"
-skills: "sport" (выбран один checkbox)
-
-После const formData = new FormData(evt.target):
-
-formData содержит:
-[ ["username", "Alice"], ["age", "25"], ["skills", "sport"] ]
-После Object.fromEntries(formData.entries()):
-
-{
-  username: "Alice",
-  age: "25",
-  skills: "sport" // проблема: если выбрано несколько skills, будет только последний!
-}
-
-*Оператор расширения «разворачивает» свойства объекта или элементы массива в новом месте.
-*Пример с массивом:
-const arr = [1, 2, 3];
-const newArr = [...arr, 4, 5]; // [1, 2, 3, 4, 5]
-
-*Пример с объектом:
-const obj1 = { a: 1, b: 2 };
-const obj2 = { ...obj1, c: 3 }; // { a: 1, b: 2, c: 3 }
-
-*Почему в console.log(formData) выводятся методы?
-Когда вы выводите FormData в консоль, браузер показывает не данные, а сам объект FormData с его методами (append, getAll и т.д.). Это происходит потому, что FormData — не обычный объект, а специальный класс для работы с формами.
-*/

@@ -1,7 +1,7 @@
 import { showNotification } from '../../utils/notification/notification';
-import { renderFilm, renderFilmsList } from './renderFilm';
+import { API_URL, EMAIL } from './constant';
 import { loadFilmsFromServer } from './firstLoadFilm';
-import { EMAIL, API_URL } from './constant';
+import { renderFilm } from './renderFilm';
 import './styles/main.scss';
 import '@scss/main.scss';
 import './sortFilms';
@@ -72,7 +72,7 @@ const updateFilm = (filmId, newData) => {
   films[filmIndex] = {
     ...films[filmIndex], // старые данные
     ...newData, // новые данные (перезапишут старые)
-    id: parseInt(filmId), // сохраняем оригинальный ID
+    id: parseInt(filmId, 10), // сохраняем оригинальный ID
   };
 
   localStorage.setItem('films', JSON.stringify(films));

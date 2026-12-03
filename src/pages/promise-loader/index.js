@@ -42,12 +42,10 @@ const promiseCat = (time) => createPromise([cat1, cat2, cat3], time);
 const promiseDog = (time) => createPromise([dog1, dog2, dog3], time);
 
 promiseCat(getTime).then((response) => {
-  console.log('Котики приехали!', response);
   imgWrapper.appendChild(renderPhoto(response));
 });
 
 promiseDog(getTime).then((response) => {
-  console.log('Собачки  приехали!', response);
   imgWrapper.appendChild(renderPhoto(response));
 });
 

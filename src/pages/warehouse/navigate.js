@@ -8,15 +8,17 @@ export const navigate = async (pageName, params = {}) => {
   app.appendChild(loader);
 
   switch (pageName) {
-    case 'homePage':
+    case 'homePage': {
       const homePage = await import('./homePage.js');
       homePage.init();
       loader.remove();
       break;
-    case 'mainPage':
+    }
+    case 'mainPage': {
       const mainPage = await import('./index.js');
       mainPage.renderMainPage(params);
       loader.remove();
       break;
+    }
   }
 };

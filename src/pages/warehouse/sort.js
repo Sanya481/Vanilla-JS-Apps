@@ -10,7 +10,6 @@ export const sortWarehouseData = (data, method) => {
       return dataCopy.slice().sort((a, b) => a.weight - b.weight);
     case 'date':
       return dataCopy.slice().sort((a, b) => a.date.localeCompare(b.date));
-    case 'actions':
     default:
       return dataCopy;
   }

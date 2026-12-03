@@ -78,7 +78,7 @@ function renderFilms(films) {
   el.classList.add('films');
 
   if (films.length === 0) {
-    el.innerText = 'Cписок фильмов пока пуст';
+    el.textContent = 'Cписок фильмов пока пуст';
     return el;
   }
 
@@ -162,7 +162,7 @@ async function initApp() {
   } catch (error) {
     console.error(error);
 
-    if ((error.name = 'AuthError')) {
+    if (error.name === 'AuthError') {
       initAuth();
       return;
     }

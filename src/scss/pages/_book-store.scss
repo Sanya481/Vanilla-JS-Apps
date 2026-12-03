@@ -6,6 +6,39 @@ $gold-leaf: #d4af37;
 $deep-red: #800020;
 $library-green: #556b2f;
 
+/* Декорация страниц */
+.card-pages-decoration {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(139, 69, 19, 0.1) 3px,
+    rgba(139, 69, 19, 0.1) 6px
+  );
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 2px,
+      rgba(139, 69, 19, 0.2) 2px,
+      rgba(139, 69, 19, 0.2) 4px
+    );
+    transition: transform 0.3s ease;
+  }
+}
+
 .bookstore-vintage {
   position: relative;
   background: linear-gradient(135deg, $old-paper 0%, #e8dcb8 100%);
@@ -48,39 +81,6 @@ $library-green: #556b2f;
     left: 50%;
     transform: translateX(-50%);
     font-size: 0.7rem;
-  }
-}
-
-/* Декорация страниц */
-.card-pages-decoration {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 8px;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 3px,
-    rgba(139, 69, 19, 0.1) 3px,
-    rgba(139, 69, 19, 0.1) 6px
-  );
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 8px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent,
-      transparent 2px,
-      rgba(139, 69, 19, 0.2) 2px,
-      rgba(139, 69, 19, 0.2) 4px
-    );
-    transition: transform 0.3s ease;
   }
 }
 

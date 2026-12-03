@@ -49,33 +49,6 @@
     }
   }
 
-  &__input {
-    flex-grow: 1;
-    padding: 16px 60px 16px 52px;
-    border: none;
-    font-size: 17px;
-    background: transparent;
-    color: #3a3528;
-    width: 100%;
-    letter-spacing: 0.2px;
-    transition: all 0.3s ease;
-
-    &::placeholder {
-      color: #9e9885;
-      font-style: italic;
-      letter-spacing: 0.1px;
-    }
-
-    &:focus {
-      outline: none;
-
-      & ~ .search__icon--search {
-        opacity: 1;
-        transform: scale(1.1) translateY(-50%);
-      }
-    }
-  }
-
   &__icon {
     position: absolute;
     top: 50%;
@@ -104,6 +77,33 @@
       &:hover {
         background: #9c8a63;
         transform: translateY(-50%) scale(1.05);
+      }
+    }
+  }
+
+  &__input {
+    flex-grow: 1;
+    padding: 16px 60px 16px 52px;
+    border: none;
+    font-size: 17px;
+    background: transparent;
+    color: #3a3528;
+    width: 100%;
+    letter-spacing: 0.2px;
+    transition: all 0.3s ease;
+
+    &::placeholder {
+      color: #9e9885;
+      font-style: italic;
+      letter-spacing: 0.1px;
+    }
+
+    &:focus {
+      outline: none;
+
+      & ~ .search__icon--search {
+        opacity: 1;
+        transform: scale(1.1) translateY(-50%);
       }
     }
   }

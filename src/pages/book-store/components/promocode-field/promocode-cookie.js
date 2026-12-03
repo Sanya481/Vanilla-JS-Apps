@@ -1,36 +1,67 @@
-export const getCookie = () => {
-  return document.cookie.split('; ').reduce((acc, item) => {
-    const [name, value] = item.split('=');
-    acc[name] = value;
-    return acc;
-  }, {});
+/**
+ * Получает значение куки по имени через Cookie Store API.
+ * @param {string} name - Имя куки
+ * @returns {Promise<string | undefined>} Значение куки или undefined
+ */
+export const getCookie = async (name) => {
+  try {
+    const cookie = await cookieStore.get(name);
+    return cookie ? cookie.value : undefined;
+  } catch (error) {
+    console.warn('Cookie Store API недоступен или произошла ошибка:', error);
+    return undefined;
+  }
 };
 
-export const setCookie = (name, value, days = 30) => {
-  // 1. Создаем объект Date для установки срока жизни
-  const date = new Date();
-  // 2. Устанавливаем дату истечения (текущее время + days дней)
-  date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-  // 3. Преобразуем дату в строку для куки
-  const expires = `expires=${date.toString()}`;
-  // 4. Формируем полную строку куки
-  document.cookie = `${name}=${value}; ${expires}; path=/`;
+/**
+ * Устанавливает куку через Cookie Store API.
+ * @param {string} name - Имя куки
+ * @param {string} value - Значение куки
+ * @param {number} days - Срок жизни в днях (по умолчанию 30)
+ */
+export const setCookie = async (name, value, days = 30) => {
+  try {
+    const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+
+    await cookieStore.set({
+      name,
+      value,
+      expires,
+      path: '/',
+      // secure: true, // если HTTPS
+      // sameSite: 'Lax',
+    });
+  } catch (error) {
+    console.error('Не удалось установить куку:', error);
+  }
 };
 
-/*
-* 📖 Пошаговое объяснение:
-new Date() - создаем объект текущей даты
-date.setTime() - устанавливаем новое время
-date.getTime() + days * 24 * 60 * 60 * 1000:
-date.getTime() - текущее время в миллисекундах
-days * 24 * 60 * 60 * 1000 - переводим дни в миллисекунды
-24 часа × 60 минут × 60 секунд × 1000 миллисекунд
-toUTCString() - преобразуем дату в формат для куки
-path=/ - делаем куки доступными на всех страницах сайта
-*/
+/**
+ * Удаляет куку через Cookie Store API.
+ * @param {string} name - Имя куки
+ */
+export const removeCookie = async (name) => {
+  try {
+    await cookieStore.delete(name);
+  } catch (error) {
+    console.error('Не удалось удалить куку:', error);
+  }
+};
 
-export const removeCookie = (name) => {
-  const expires = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
-
-  document.cookie = `${name}=; ${expires}; path=/`;
+/**
+ * Получает ВСЕ куки как объект (аналог старого getCookie без аргументов).
+ * Полезно, если где-то использовался старый метод для получения всех кук.
+ * @returns {Promise<Object>} Объект со всеми куками
+ */
+export const getAllCookies = async () => {
+  try {
+    const cookies = await cookieStore.getAll();
+    return cookies.reduce((acc, cookie) => {
+      acc[cookie.name] = cookie.value;
+      return acc;
+    }, {});
+  } catch (error) {
+    console.warn('Не удалось получить все куки:', error);
+    return {};
+  }
 };

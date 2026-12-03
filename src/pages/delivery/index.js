@@ -25,14 +25,13 @@ if (document.querySelector('[data-delivery-form]')) {
       clearCartBtn.disabled = true;
       clearCartBtn.removeEventListener('click', onClearCart);
 
-      ecoListItems
-        .querySelectorAll('.eco-delivery-item')
-        .forEach((item) => item.remove());
+      ecoListItems.querySelectorAll('.eco-delivery-item').forEach((item) => {
+        item.remove();
+      });
     }
   };
 
   const setEmptyState = (isVisible) => {
-    console.log(isVisible);
     if (!ecoEmptyState) return;
 
     if (isVisible) {
@@ -57,7 +56,6 @@ if (document.querySelector('[data-delivery-form]')) {
     if (itemDeleteBtn) {
       const itemToDelete = evt.target.closest('[data-eco-delivery-item]');
       const itemToDeleteId = Number(itemToDelete.dataset.id);
-      console.log(itemToDeleteId);
 
       itemToDelete.remove();
       cartDelivery = cartDelivery.filter((item) => item.id !== itemToDeleteId);
@@ -120,7 +118,6 @@ if (document.querySelector('[data-delivery-form]')) {
     //Когда вы передаём форму в конструктор FormData, он автоматически собирает все её поля:
     const data = new FormData(deliveryForm);
     const deliveryData = Object.fromEntries(data.entries());
-    console.log('Данные получены', Object.fromEntries(data.entries()));
 
     // Дополнительная кастомная валидация
     if (!validateCustomFields(deliveryData)) return;

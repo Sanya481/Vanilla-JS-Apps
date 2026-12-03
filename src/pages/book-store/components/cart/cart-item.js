@@ -1,10 +1,10 @@
-import { promocodeArr } from '../promocode-field/promocode-data.js';
-import {
-  setCookie,
-  removeCookie,
-  getCookie,
-} from '../promocode-field/promocode-cookie.js';
 import { store } from '../../store.js';
+import {
+  getCookie,
+  removeCookie,
+  setCookie,
+} from '../promocode-field/promocode-cookie.js';
+import { promocodeArr } from '../promocode-field/promocode-data.js';
 
 const cartContent = document.querySelector('[data-cart-content]');
 const cartStore = document.querySelector('[data-cart]');
@@ -129,15 +129,18 @@ if (cartStore) {
     discountBadge.hidden = false;
   };
 
-  const applySavedPromocode = () => {
-    if (!document.cookie || store.cart.isEmpty) return;
+  const applySavedPromocode = async () => {
+    if (store.cart.isEmpty) return;
     if (!promocodeInput || !promocodeBtn) return;
 
-    const cookie = getCookie();
-    if (cookie.promocode) {
+    // Получаем значение конкретной куки
+    const promocodeValue = await getCookie('promocode');
+
+    if (promocodeValue) {
       const foundPromocode = promocodeArr.find(
-        (item) => item.promocode === cookie.promocode,
+        (item) => item.promocode === promocodeValue,
       );
+
       if (foundPromocode) {
         promocodeInput.value = foundPromocode.promocode;
         showSuccessMessage(foundPromocode.gift);
@@ -149,12 +152,13 @@ if (cartStore) {
         promocodeInput.disabled = true;
         promocodeBtn.disabled = true;
       } else {
-        removeCookie('promocode');
+        // Если кука есть, но промокод невалиден — удаляем её
+        await removeCookie('promocode');
       }
     }
   };
 
-  const handlePromocodeCheck = (evt) => {
+  const handlePromocodeCheck = async (evt) => {
     // Для клика мыши
     if (evt.type === 'click' && evt.currentTarget !== promocodeBtn) return;
     // Для клавиатуры - проверяем Enter
@@ -167,7 +171,8 @@ if (cartStore) {
     const foundPromocode = validatePromocode(inputValue, promocodeArr);
 
     if (foundPromocode) {
-      setCookie('promocode', foundPromocode.promocode, 30);
+      // Ждем установки куки
+      await setCookie('promocode', foundPromocode.promocode, 30);
       showSuccessMessage(foundPromocode.gift);
 
       if (foundPromocode.discount) {
@@ -217,7 +222,9 @@ if (cartStore) {
     if (!cartContent) return;
 
     const cartItems = cartContent.querySelectorAll('[data-cart-product]');
-    cartItems.forEach((item) => item.remove());
+    cartItems.forEach((item) => {
+      item.remove();
+    });
 
     const totalPrice = calculateTotalCartPrice();
     if (originalPrice) {
@@ -239,9 +246,13 @@ if (cartStore) {
       }
 
       resetPromocodeState();
-      removeCookie('promocode');
+      // Удаляем куку асинхронно (ошибки можно игнорировать, т.к. корзина пуста)
+      removeCookie('promocode').catch(() => {});
     } else {
-      applySavedPromocode();
+      // Запускаем проверку сохраненного промокода асинхронно
+      applySavedPromocode().catch((err) =>
+        console.error('Ошибка загрузки промокода:', err),
+      );
 
       cartStore.classList.add('has-items');
       if (cartCheckoutBtn) cartCheckoutBtn.disabled = false;

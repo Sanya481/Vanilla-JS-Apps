@@ -1,4 +1,4 @@
-import { state, DOM } from '../constants';
+import { DOM, state } from '../constants';
 
 const resultsPopup = document.querySelector('[data-results-popup]');
 const resultsPopupContent = document.querySelector(

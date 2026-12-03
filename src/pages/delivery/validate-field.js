@@ -50,7 +50,7 @@ const validateCustomFields = (dataFields) => {
   if (!distanceStr) {
     markFieldInvalid('itemDistance', 'Укажите расстояние');
     isValid = false;
-  } else if (isNaN(distance)) {
+  } else if (Number.isNaN(distance)) {
     markFieldInvalid('itemDistance', 'Должно быть числом');
     isValid = false;
   } else if (distance < 1) {
@@ -72,7 +72,7 @@ const validateCustomFields = (dataFields) => {
     // Пустая строка
     markFieldInvalid('itemWeight', 'Укажите вес');
     isValid = false;
-  } else if (isNaN(weight)) {
+  } else if (Number.isNaN(weight)) {
     // Не число
     markFieldInvalid('itemWeight', 'Должно быть числом');
     isValid = false;

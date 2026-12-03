@@ -202,6 +202,13 @@ $info: #17a2b8;
   }
 }
 
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 /* Статусы карточек */
 .completed {
   border-top-color: $success;
@@ -228,13 +235,6 @@ $info: #17a2b8;
     background: #e1f5fe;
     color: $info;
   }
-}
-
-.status-badge {
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
 }
 
 .project-link {

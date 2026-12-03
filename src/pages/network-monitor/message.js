@@ -51,7 +51,6 @@ const checkConnection = async () => {
   const signal = controller.signal;
 
   const timerId = setTimeout(() => {
-    console.log('Прошла 1 секунда! Отменяю');
     controller.abort();
     clearTimeout(timerId);
   }, 1000);
@@ -72,15 +71,12 @@ const checkConnection = async () => {
     const time = timeFinish - timeStart;
 
     if (time > 500) {
-      console.log('Долго соединяется:', data);
       showErrorMessage('Медленное соединение', 'slow');
     }
 
-    console.log('Всё в порядке:', data);
     return data;
   } catch (error) {
     if (error.name === 'AbortError') {
-      console.log('Время истекло:', error);
       showErrorMessage('Слишком долгое ожидание ответа', 'abort');
     } else {
       console.error(error || 'Проблема с сетью');

@@ -14,7 +14,7 @@ function showError(field, message) {
 }
 
 function hideErrorField(field) {
-  let errorMsg = field.parentElement.querySelector('.error-message');
+  const errorMsg = field.parentElement.querySelector('.error-message');
   if (errorMsg) errorMsg.remove();
   field.classList.remove('invalid');
   return true;
@@ -54,6 +54,5 @@ export function validateEmail(field) {
     .querySelector('.survey-form__next');
   nextButton.disabled = !isValid;
 
-  console.log('Email validation:', isValid);
   return isValid;
 }

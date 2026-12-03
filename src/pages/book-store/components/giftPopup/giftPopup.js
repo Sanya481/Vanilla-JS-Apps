@@ -15,9 +15,8 @@ function getRandomGift() {
 }
 
 const createGiftPopup = (gift) => {
-  console.log(gift);
   return `
-           <div class="cloudPopup" role="dialog" aria-labelledby="popupTitle" aria-modal="true">
+    <div class="cloudPopup" role="dialog" aria-labelledby="popupTitle" aria-modal="true">
       <div class="cloudPopup__content">
         <div class="cloudPopup__cloud">
           <div class="cloudPopup__cloud-body">

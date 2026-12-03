@@ -18,7 +18,6 @@
   }
 }
 
-/* Затемнение фона */
 .modal__overlay {
   position: absolute;
   top: 0;
@@ -29,7 +28,6 @@
   backdrop-filter: blur(4px);
 }
 
-/* Контент модалки */
 .modal__content {
   position: relative;
   width: 80%;
@@ -47,6 +45,11 @@
   }
 }
 
+.modal__close-icon {
+  transition: transform 0.3s ease;
+  color: #4a6fa5;
+}
+
 /* Кнопка закрытия */
 .modal__close {
   position: absolute;
@@ -61,11 +64,6 @@
   &:hover .modal__close-icon {
     transform: rotate(90deg);
   }
-}
-
-.modal__close-icon {
-  transition: transform 0.3s ease;
-  color: #4a6fa5;
 }
 
 /* Контент книги */

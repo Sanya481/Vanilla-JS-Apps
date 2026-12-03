@@ -37,6 +37,19 @@
     position: relative;
     overflow: hidden;
 
+    // Анимационная полоска снизу
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #e94560;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
     &:hover {
       border-color: #e94560;
       color: #e94560;
@@ -58,24 +71,15 @@
       border-color: #e94560;
       box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
     }
-
-    // Анимационная полоска снизу
-    &::before {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: #e94560;
-      transform: translateX(-100%);
-      transition: transform 0.3s ease;
-    }
   }
 
   &__btn--reset {
     border-color: #6c757d;
     color: #6c757d;
+
+    &::before {
+      background: #6c757d;
+    }
 
     &:hover {
       border-color: #495057;
@@ -90,10 +94,6 @@
     &:focus {
       border-color: #495057;
       box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
-    }
-
-    &::before {
-      background: #6c757d;
     }
   }
 }
@@ -121,6 +121,10 @@
       border-color: #718096;
       color: #a0aec0;
 
+      &::before {
+        background: #718096;
+      }
+
       &:hover {
         border-color: #e2e8f0;
         color: #e2e8f0;
@@ -134,10 +138,6 @@
       &:focus {
         border-color: #e2e8f0;
         box-shadow: 0 0 0 3px rgba(160, 174, 192, 0.3);
-      }
-
-      &::before {
-        background: #718096;
       }
     }
   }

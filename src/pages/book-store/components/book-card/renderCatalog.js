@@ -24,14 +24,12 @@ export const renderBookCard = (
       fragment.appendChild(card);
     });
     isInitialRender = false;
-    console.log('Первоначальный рендер');
   } else {
     // Добавляем только новые карточки
     const newBooks = cards.slice(visibleItems - ITEMS_PER_LOAD, visibleItems);
     newBooks.forEach((card) => {
       fragment.appendChild(card);
     });
-    console.log('Догрузка элементов');
   }
 
   // Добавляем фрагмент в DOM

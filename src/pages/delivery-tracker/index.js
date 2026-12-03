@@ -181,7 +181,6 @@ class EditDelivery extends Delivery {
       const formData = new FormData(form);
       // 3. Преобразуем в объект
       const data = Object.fromEntries(formData);
-      console.log('data', data);
 
       // Обновляем объект
       this.customerName = data.customerName;
@@ -190,7 +189,7 @@ class EditDelivery extends Delivery {
       this.status = data.status;
 
       // 3. Находим индекс
-      const index = deliveryArr.findIndex((delivery) => delivery === this);
+      const index = deliveryArr.indexOf(this);
       // 4. Находим карточку
       const cardElement = document.querySelector(`[data-index='${index}']`);
 
