@@ -6,49 +6,6 @@ $gold-leaf: #d4af37;
 $deep-red: #800020;
 $library-green: #556b2f;
 
-.bookstore-vintage {
-  position: relative;
-  background: linear-gradient(135deg, $old-paper 0%, #e8dcb8 100%);
-  border: 3px solid $vintage-brown;
-  border-radius: 4px 16px 16px 4px;
-  padding: 1rem;
-  overflow: hidden;
-  transition: all 0.4s ease;
-  box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-
-  &:hover {
-    transform: translateY(-5px) rotate(-0.5deg);
-    box-shadow: 0 15px 35px rgba(139, 69, 19, 0.3),
-      0 0 20px rgba(212, 175, 55, 0.2);
-
-    .card-pages-decoration::before {
-      transform: translateX(-5px);
-    }
-  }
-}
-
-/* Закладка */
-.card-bookmark {
-  position: absolute;
-  top: 20px;
-  right: -2px;
-  width: 25px;
-  height: 40px;
-  background: linear-gradient(135deg, $deep-red, #a52a2a);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
-  box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.2);
-
-  &::after {
-    content: '📖';
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.7rem;
-  }
-}
-
 /* Декорация страниц */
 .card-pages-decoration {
   position: absolute;
@@ -79,6 +36,51 @@ $library-green: #556b2f;
       rgba(139, 69, 19, 0.2) 4px
     );
     transition: transform 0.3s ease;
+  }
+}
+
+.bookstore-vintage {
+  position: relative;
+  background: linear-gradient(135deg, $old-paper 0%, #e8dcb8 100%);
+  border: 3px solid $vintage-brown;
+  border-radius: 4px 16px 16px 4px;
+  padding: 1rem;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow:
+    0 8px 25px rgba(139, 69, 19, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  &:hover {
+    transform: translateY(-5px) rotate(-0.5deg);
+    box-shadow:
+      0 15px 35px rgba(139, 69, 19, 0.3),
+      0 0 20px rgba(212, 175, 55, 0.2);
+
+    .card-pages-decoration::before {
+      transform: translateX(-5px);
+    }
+  }
+}
+
+/* Закладка */
+.card-bookmark {
+  position: absolute;
+  top: 20px;
+  right: -2px;
+  width: 25px;
+  height: 40px;
+  background: linear-gradient(135deg, $deep-red, #a52a2a);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+  box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.2);
+
+  &::after {
+    content: '📖';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
   }
 }
 
@@ -195,7 +197,6 @@ $library-green: #556b2f;
   }
 }
 
-/* Анимации */
 @keyframes book-float {
   0%,
   100% {

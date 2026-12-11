@@ -1,14 +1,3 @@
-.cart__promocode {
-  margin: 24px 0;
-  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-
-  &:focus-within {
-    .promocode-field__wrapper {
-      box-shadow: 0 0 0 2px #8d6e63, 0 4px 8px rgba(141, 110, 99, 0.2);
-    }
-  }
-}
-
 .promocode-field {
   &__wrapper {
     display: flex;
@@ -16,6 +5,12 @@
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    .cart__promocode:focus-within & {
+      box-shadow:
+        0 0 0 2px #8d6e63,
+        0 4px 8px rgba(141, 110, 99, 0.2);
+    }
 
     &:hover:not(:has(input:disabled)) {
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -38,9 +33,9 @@
       background: transparent;
       transition: all 0.3s ease;
 
-      &:focus:not(:disabled) {
-        outline: none;
-        background: #fff5f2;
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.7;
       }
 
       &::placeholder {
@@ -52,9 +47,9 @@
         opacity: 0.5;
       }
 
-      &:disabled {
-        cursor: not-allowed;
-        opacity: 0.7;
+      &:focus:not(:disabled) {
+        outline: none;
+        background: #fff5f2;
       }
     }
   }
@@ -81,17 +76,9 @@
       transition: transform 0.3s ease;
     }
 
-    &:hover:not(:disabled) {
-      background-color: #6d4c41;
-
-      svg {
-        transform: translateX(2px);
-      }
-    }
-
-    &:active:not(:disabled) {
-      background-color: #5d4037;
-      transform: scale(0.98);
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
     }
 
     &:focus {
@@ -99,9 +86,17 @@
       box-shadow: 0 0 0 3px rgba(141, 110, 99, 0.4);
     }
 
-    &:disabled {
-      cursor: not-allowed;
-      opacity: 0.7;
+    &:active:not(:disabled) {
+      background-color: #5d4037;
+      transform: scale(0.98);
+    }
+
+    &:hover:not(:disabled) {
+      background-color: #6d4c41;
+
+      svg {
+        transform: translateX(2px);
+      }
     }
   }
 
@@ -125,6 +120,79 @@
       border-left: 3px solid #f44336;
     }
   }
+
+  &--error {
+    /* biome-ignore lint/style/noDescendingSpecificity: <обработка состояния> */
+    .promocode-field__wrapper {
+      animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .promocode-field__icon {
+      color: #f44336;
+      animation: iconShake 0.4s ease;
+    }
+  }
+
+  &--success {
+    /* biome-ignore lint/style/noDescendingSpecificity: <обработка состояния> */
+    .promocode-field__wrapper {
+      animation: pulse 0.6s ease;
+    }
+
+    .promocode-field__icon {
+      color: #4caf50;
+    }
+  }
+}
+
+.cart__total {
+  font-size: 18px;
+  font-weight: 600;
+  color: #5d4037;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.original-price {
+  color: #a1887f;
+  margin-right: 4px;
+  transition: all 0.3s ease;
+
+  &.isChange {
+    text-decoration: line-through;
+    opacity: 0.6;
+    font-size: 14px;
+  }
+}
+
+.final-price {
+  color: #4caf50;
+  font-weight: 700;
+  font-size: 20px;
+  animation: pricePop 0.4s ease-out;
+}
+
+.discount-badge {
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
+  animation: badgeSlide 0.5s ease-out;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &.isShow {
+    opacity: 1;
+  }
+}
+
+[data-cart-total-price] {
+  transition: all 0.3s ease;
 }
 
 .visually-hidden {
@@ -161,77 +229,6 @@
   }
 }
 
-/* Анимация при успешном применении */
-.promocode-field--success {
-  .promocode-field__wrapper {
-    animation: pulse 0.6s ease;
-  }
-
-  .promocode-field__icon {
-    color: #4caf50;
-  }
-}
-
-/* Анимация при ошибке */
-.promocode-field--error {
-  .promocode-field__wrapper {
-    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-  }
-
-  .promocode-field__icon {
-    color: #f44336;
-    animation: iconShake 0.4s ease;
-  }
-}
-
-/* Стили для отображения цен со скидкой */
-.cart__total {
-  font-size: 18px;
-  font-weight: 600;
-  color: #5d4037;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.original-price {
-  color: #a1887f;
-  margin-right: 4px;
-  transition: all 0.3s ease;
-
-  &.isChange {
-    text-decoration: line-through;
-    opacity: 0.6;
-    font-size: 14px;
-  }
-}
-
-.final-price {
-  color: #4caf50;
-  font-weight: 700;
-  font-size: 20px;
-  animation: pricePop 0.4s ease-out;  
-}
-
-.discount-badge {
-  background: linear-gradient(135deg, #4caf50, #66bb6a);
-  color: white;
-  padding: 4px 10px;
-  border-radius: 16px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-left: 8px;
-  animation: badgeSlide 0.5s ease-out;
-  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-
-  &.isShow {
-    opacity: 1;
-  }
-}
-
-/* Анимации для плавного появления */
 @keyframes pricePop {
   0% {
     transform: scale(0.8);
@@ -255,11 +252,6 @@
     transform: translateX(0);
     opacity: 1;
   }
-}
-
-/* Для плавного перехода при изменении цен */
-[data-cart-total-price] {
-  transition: all 0.3s ease;
 }
 
 @keyframes shake {

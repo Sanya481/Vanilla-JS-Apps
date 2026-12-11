@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -40,7 +40,9 @@
               <a href="book-store.html">🛒 Книжный магазин</a>
             </li>
             <li class="sidebar__item">
-              <a href="#" class="active">📖 Домашняя библиотека </a>
+              <a href="./library.html" class="active" aria-current="page"
+                >📖 Домашняя библиотека
+              </a>
             </li>
             <li class="sidebar__item sidebar__item--active">
               <a href="portfolio.html" class="sidebar__link">
@@ -82,7 +84,7 @@
                 <span>⏱️ Promise-loader</span>
               </a>
             </li>
-            <li class="sidebar__item" >
+            <li class="sidebar__item">
               <a href="delivery-tracker.html" class="sidebar__link">
                 <span>🛵 Трекер доставок</span>
               </a>
@@ -91,7 +93,7 @@
           </ul>
         </nav>
         <div class="sidebar__footer">
-          <button class="theme-toggle">🌓</button>
+          <button type="button" class="theme-toggle">🌓</button>
         </div>
       </aside>
 
@@ -103,6 +105,7 @@
               📖 Домашняя библиотека
             </h1>
             <button
+              type="button"
               class="library__add-btn"
               aria-label="Добавить книгу"
               data-add-book
@@ -134,7 +137,7 @@
             <ul class="books-grid" data-books-list aria-live="polite">
               <!-- Книги будут добавляться сюда через JS -->
 
-              <li class="library-book" tabindex="0" data-library-book="1">
+              <li class="library-book" data-library-book="1">
                 <article
                   class="library-book__content"
                   itemscope=""
@@ -149,6 +152,7 @@
                       viewBox="0 0 24 56"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
                     >
                       <path
                         d="M0 0H16C20.4183 0 24 3.58172 24 8V56L12 48L0 56V0Z"
@@ -175,6 +179,7 @@
 
                     <div class="library-book__overlay">
                       <button
+                        type="button"
                         class="library-book__quick-view"
                         aria-label="Быстрый просмотр книги"
                         data-library-action="quick-view"
@@ -186,6 +191,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           xmlns="http://www.w3.org/2000/svg"
+                          aria-hidden="true"
                         >
                           <path
                             d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"
@@ -203,6 +209,7 @@
 
                     <!-- Кнопка удаления -->
                     <button
+                      type="button"
                       class="library-book__delete"
                       aria-label="Удалить книгу из библиотеки"
                       data-library-action="delete"
@@ -214,6 +221,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
                       >
                         <path
                           d="M19 7L18.1327 19.1425C18.0579 20.1891 17.187 21 16.1378 21H7.86224C6.81296 21 5.94208 20.1891 5.86732 19.1425L5 7M10 11V17M14 11V17M15 7V4C15 3.44772 14.5523 3 14 3H10C9.44772 3 9 3.44772 9 4V7M4 7H20"
@@ -257,6 +265,7 @@
                 data-modal-library-content
               >
                 <button
+                  type="button"
                   class="modal-library__close-btn"
                   aria-label="Закрыть окно"
                   data-modal-close
@@ -321,6 +330,7 @@
               viewBox="0 0 24 56"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
             >
               <path
                 d="M0 0H16C20.4183 0 24 3.58172 24 8V56L12 48L0 56V0Z"
@@ -347,6 +357,7 @@
 
             <div class="library-book__overlay">
               <button
+                type="button"
                 class="library-book__quick-view"
                 aria-label="Быстрый просмотр книги"
                 data-library-action="quick-view"
@@ -358,6 +369,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
                 >
                   <path
                     d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"
@@ -376,6 +388,7 @@
             <!-- Кнопка удаления -->
             <button
               class="library-book__delete"
+              type="button"
               aria-label="Удалить книгу из библиотеки"
               data-library-action="delete"
             >
@@ -386,6 +399,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
                 <path
                   d="M19 7L18.1327 19.1425C18.0579 20.1891 17.187 21 16.1378 21H7.86224C6.81296 21 5.94208 20.1891 5.86732 19.1425L5 7M10 11V17M14 11V17M15 7V4C15 3.44772 14.5523 3 14 3H10C9.44772 3 9 3.44772 9 4V7M4 7H20"

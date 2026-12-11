@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -26,7 +26,7 @@
       href="favicon/android-chrome-192x192.png"
     />
     <!-- Для PWA -->
-    <!-- <link rel="manifest" href="site.webmanifest" /> -->    
+    <!-- <link rel="manifest" href="site.webmanifest" /> -->
     <title>JS Sandbox</title>
   </head>
   <body>
@@ -66,17 +66,17 @@
                 <span>💳 CardCrafter</span>
               </a>
             </li>
-              <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="film-archive.html" class="sidebar__link">
                 <span>🍿 Фильмотека</span>
               </a>
             </li>
-             <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="network-monitor.html" class="sidebar__link">
                 <span>🔌 Мониторинг сети</span>
               </a>
             </li>
-              <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="warehouse.html" class="sidebar__link">
                 <span>🚛 Складской учёт</span>
               </a>
@@ -86,7 +86,7 @@
                 <span>⏱️ Promise-loader</span>
               </a>
             </li>
-            <li class="sidebar__item" >
+            <li class="sidebar__item">
               <a href="delivery-tracker.html" class="sidebar__link">
                 <span>🛵 Трекер доставок</span>
               </a>
@@ -95,7 +95,7 @@
           </ul>
         </nav>
         <div class="sidebar__footer">
-          <button class="theme-toggle">🌓</button>
+          <button type="button" class="theme-toggle">🌓</button>
         </div>
       </aside>
 
@@ -139,7 +139,7 @@
                 <div class="eco-form-group eco-form-group--name">
                   <label for="itemName">Что доставляем?</label>
                   <div class="eco-input-wrapper">
-                    <input                      
+                    <input
                       id="itemName"
                       name="itemName"
                       placeholder="Например: Органический кофе"
@@ -152,7 +152,7 @@
                 <div class="eco-form-group eco-form-group--weight">
                   <label for="itemWeight">Вес (кг)</label>
                   <div class="eco-input-wrapper">
-                    <input                      
+                    <input
                       id="itemWeight"
                       name="itemWeight"
                       placeholder="0.1"
@@ -165,7 +165,7 @@
                 <div class="eco-form-group eco-form-group--distance">
                   <label for="itemDistance">Расстояние (км)</label>
                   <div class="eco-input-wrapper">
-                    <input                      
+                    <input
                       id="itemDistance"
                       name="itemDistance"
                       placeholder="5"
@@ -269,7 +269,12 @@
             <span class="eco-carbon-value">-75г CO₂</span>
           </div>
         </div>
-        <button class="eco-item-remove" title="Удалить" data-eco-item-remove>
+        <button
+          type="button"
+          class="eco-item-remove"
+          title="Удалить"
+          data-eco-item-remove
+        >
           <span>🗑️</span>
         </button>
       </div>

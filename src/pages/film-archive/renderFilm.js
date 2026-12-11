@@ -25,26 +25,26 @@ export const renderFilm = (el, filmToRender) => {
           </button>          
         </div>
       </td>
-    `
-}
+    `;
+};
 
 export const renderFilmsList = (films, emptyMessage = 'Фильмы не найдены') => {
-  const filmTbody = document.querySelector('[data-film-tbody]')
-  const fragment = document.createDocumentFragment()
+  const filmTbody = document.querySelector('[data-film-tbody]');
+  const fragment = document.createDocumentFragment();
 
-  filmTbody.innerHTML = ''
+  filmTbody.innerHTML = '';
 
   if (films.length === 0) {
-    filmTbody.innerHTML = `<tr class='empty-message'><td colspan="5" style="text-align: center; padding: 2rem;">${emptyMessage}</td></tr>`
-    return
+    filmTbody.innerHTML = `<tr class='empty-message'><td colspan="5" style="text-align: center; padding: 2rem;">${emptyMessage}</td></tr>`;
+    return;
   }
 
   films.forEach((film) => {
-    const row = document.createElement('tr')
-    row.dataset.id = film.id
-    renderFilm(row, film)
-    fragment.appendChild(row)
-  })
+    const row = document.createElement('tr');
+    row.dataset.id = film.id;
+    renderFilm(row, film);
+    fragment.appendChild(row);
+  });
 
-  filmTbody.appendChild(fragment)
-}
+  filmTbody.appendChild(fragment);
+};

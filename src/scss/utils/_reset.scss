@@ -78,9 +78,13 @@ select {
 /* Убираем анимации для пользователей с prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   * {
+    /* biome-ignore lint/complexity/noImportantStyles: критически важно для accessibility */
     animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: критически важно для accessibility */
     animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: критически важно для accessibility */
     transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: критически важно для accessibility */
     scroll-behavior: auto !important;
   }
 }

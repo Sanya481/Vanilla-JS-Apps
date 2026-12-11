@@ -126,7 +126,6 @@
   &__range {
     width: 100%;
     height: 12px;
-    -webkit-appearance: none;
     background: #dfe6e9;
     border-radius: 6px;
     outline: none;
@@ -180,18 +179,6 @@
     position: relative;
   }
 
-  &__checkbox {
-    position: absolute;
-    opacity: 0;
-
-    &:checked + .survey-form__skill-label {
-      background-color: #6c5ce7;
-      color: #fff;
-      transform: translateY(-4px);
-      box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
-    }
-  }
-
   &__skill-label {
     display: flex;
     flex-direction: column;
@@ -207,6 +194,18 @@
 
     &:hover {
       border-color: #6c5ce7;
+    }
+  }
+
+  &__checkbox {
+    position: absolute;
+    opacity: 0;
+
+    &:checked + .survey-form__skill-label {
+      background-color: #6c5ce7;
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
     }
   }
 
@@ -252,6 +251,12 @@
     }
   }
 
+  &__submit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   &__next,
   &__submit {
     background-color: #6c5ce7;
@@ -261,8 +266,10 @@
       background: #cccccc;
       color: #666666;
       cursor: not-allowed;
-      opacity: 0.7; /* Лёгкая прозрачность */
-      transition: opacity 0.3s, background 0.3s;
+      opacity: 0.7;
+      transition:
+        opacity 0.3s,
+        background 0.3s;
     }
 
     &:hover {
@@ -270,12 +277,6 @@
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(108, 92, 231, 0.4);
     }
-  }
-
-  &__submit {
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
 
   &__character {
@@ -293,19 +294,6 @@
     position: relative;
   }
 
-  &__character-input {
-    position: absolute;
-    opacity: 0;
-
-    &:checked + .survey-form__character-label {
-      background-color: #6c5ce7;
-      color: #fff;
-      transform: translateY(-4px);
-      box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
-      border-color: #6c5ce7;
-    }
-  }
-
   &__character-label {
     display: flex;
     flex-direction: column;
@@ -321,6 +309,19 @@
     padding: 16px;
 
     &:hover {
+      border-color: #6c5ce7;
+    }
+  }
+
+  &__character-input {
+    position: absolute;
+    opacity: 0;
+
+    &:checked + .survey-form__character-label {
+      background-color: #6c5ce7;
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
       border-color: #6c5ce7;
     }
   }

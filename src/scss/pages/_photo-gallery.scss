@@ -5,6 +5,52 @@ $gold-accent: #d4af37;
 $studio-white: #f8f8f8;
 $focus-blue: #0066cc;
 
+/* Блик объектива */
+.card-lens-flare {
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.1) 40%,
+    transparent 70%
+  );
+  opacity: 0.3;
+  transition: all 0.4s ease;
+  border-radius: 50%;
+}
+
+/* Диафрагма */
+.card-aperture {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background:
+      radial-gradient(circle, transparent 30%, $gold-accent 30%),
+      repeating-conic-gradient(
+        from 0deg,
+        $camera-black 0deg 10deg,
+        transparent 10deg 20deg
+      );
+    border-radius: 50%;
+    transition: transform 0.4s ease;
+  }
+}
+
 .photo-studio {
   position: relative;
   background: linear-gradient(135deg, $camera-black 0%, #1a1a1a 100%);
@@ -13,12 +59,14 @@ $focus-blue: #0066cc;
   padding: 2rem;
   overflow: hidden;
   transition: all 0.4s ease;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4),
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.4),
     inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
+    box-shadow:
+      0 15px 35px rgba(0, 0, 0, 0.6),
       0 0 30px rgba(255, 255, 255, 0.1);
 
     .card-lens-flare {
@@ -64,24 +112,6 @@ $focus-blue: #0066cc;
   &::after {
     right: 0;
   }
-}
-
-/* Блик объектива */
-.card-lens-flare {
-  position: absolute;
-  top: -50%;
-  right: -50%;
-  width: 100px;
-  height: 100px;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.3) 0%,
-    rgba(255, 255, 255, 0.1) 40%,
-    transparent 70%
-  );
-  opacity: 0.3;
-  transition: all 0.4s ease;
-  border-radius: 50%;
 }
 
 .card-content {
@@ -170,34 +200,6 @@ $focus-blue: #0066cc;
   }
 }
 
-/* Диафрагма */
-.card-aperture {
-  position: absolute;
-  bottom: 15px;
-  right: 15px;
-  width: 40px;
-  height: 40px;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 20px;
-    height: 20px;
-    background: radial-gradient(circle, transparent 30%, $gold-accent 30%),
-      repeating-conic-gradient(
-        from 0deg,
-        $camera-black 0deg 10deg,
-        transparent 10deg 20deg
-      );
-    border-radius: 50%;
-    transition: transform 0.4s ease;
-  }
-}
-
-/* Анимации */
 @keyframes flash {
   0%,
   95%,

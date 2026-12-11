@@ -40,7 +40,7 @@
     border: none;
     font-size: 1.5rem;
     cursor: pointer;
-    z-index: 101; // Убедитесь, что кнопка выше других элементов
+    z-index: 101;
 
     &:hover {
       color: #4a6fa5;
@@ -64,17 +64,13 @@
     display: block;
     height: 80px;
     background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path fill="%234a6d3d" d="M0,10 C20,20 40,0 60,10 C80,20 100,0 100,10 L100,20 L0,20 Z"/></svg>')
-      bottom/100% auto no-repeat;
+      bottom / 100% auto no-repeat;
   }
 
   & .modal-library__title {
     color: #3a5a3a;
     padding-bottom: 0.5rem;
     border-bottom: 2px dashed #b8c9b8;
-  }
-
-  & .book-form__submit {
-    background: #4a6d3d;
   }
 }
 
@@ -123,6 +119,6 @@
   vertical-align: middle;
 
   &--book {
-    color: currentColor; // Наследует цвет текста ссылки
+    color: currentColor;
   }
 }

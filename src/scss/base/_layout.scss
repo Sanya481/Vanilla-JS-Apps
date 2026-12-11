@@ -55,10 +55,8 @@ $info: #17a2b8;
     // min-height: 100vh;
 
     background: #121212;
-    background-image: linear-gradient(
-        rgba(108, 92, 231, 0.1) 1px,
-        transparent 1px
-      ),
+    background-image:
+      linear-gradient(rgba(108, 92, 231, 0.1) 1px, transparent 1px),
       linear-gradient(90deg, rgba(108, 92, 231, 0.1) 1px, transparent 1px);
     background-size: 40px 40px;
     animation: gridMove 5s linear infinite;
@@ -204,6 +202,13 @@ $info: #17a2b8;
   }
 }
 
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 /* Статусы карточек */
 .completed {
   border-top-color: $success;
@@ -230,13 +235,6 @@ $info: #17a2b8;
     background: #e1f5fe;
     color: $info;
   }
-}
-
-.status-badge {
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
 }
 
 .project-link {

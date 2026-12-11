@@ -10,6 +10,67 @@
   overflow-x: auto;
 }
 
+.status {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  min-width: 60px;
+
+  &--watched {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+  }
+
+  &--not-watched {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: 2px solid #e94560;
+    outline-offset: 2px;
+  }
+
+  &--delete {
+    background: #dc3545;
+    color: white;
+
+    &:hover {
+      background: #c82333;
+    }
+  }
+
+  &--edit {
+    background: #6c757d;
+    color: white;
+
+    &:hover {
+      background: #5a6268;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
 .films-table {
   width: 100%;
   border-collapse: collapse;
@@ -55,7 +116,6 @@
     }
   }
 
-  // Стили для статуса просмотра
   .status {
     display: inline-block;
     padding: 0.3rem 0.8rem;
@@ -78,13 +138,11 @@
     }
   }
 
-  // Контейнер для кнопок
   .actions {
     display: flex;
     gap: 0.5rem;
   }
 
-  // Стили для кнопок
   .btn {
     padding: 0.5rem 1rem;
     border: none;
@@ -130,7 +188,6 @@
   }
 }
 
-// Темная тема
 [data-theme='dark'] {
   .table-container {
     background: #2d3748;
@@ -142,6 +199,7 @@
       background: #e94560;
     }
 
+    /* biome-ignore lint/style/noDescendingSpecificity: <для тёмной темы вариация> */
     td {
       border-bottom: 1px solid #4a5568;
       color: #e2e8f0;
@@ -195,7 +253,6 @@
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .table-container {
     border-radius: 8px;
@@ -226,7 +283,6 @@
   }
 }
 
-// Состояние пустой таблицы
 .films-table tbody:empty::after {
   content: 'Фильмы не добавлены';
   display: block;
@@ -242,7 +298,6 @@
 }
 
 .films-table {
-  // Стили для ячеек
   &__cell {
     &--title {
       font-weight: 600;
@@ -268,71 +323,6 @@
   }
 }
 
-// Стили для статуса
-.status {
-  display: inline-block;
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-align: center;
-  min-width: 60px;
-
-  &--watched {
-    background: #e8f5e8;
-    color: #2e7d32;
-    border: 1px solid #c8e6c9;
-  }
-
-  &--not-watched {
-    background: #ffebee;
-    color: #c62828;
-    border: 1px solid #ffcdd2;
-  }
-}
-
-// Стили для кнопок
-.btn {
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-
-  &:focus {
-    outline: 2px solid #e94560;
-    outline-offset: 2px;
-  }
-
-  &--delete {
-    background: #dc3545;
-    color: white;
-
-    &:hover {
-      background: #c82333;
-    }
-  }
-
-  &--edit {
-    background: #6c757d;
-    color: white;
-
-    &:hover {
-      background: #5a6268;
-    }
-  }
-}
-
-// Контейнер для кнопок
-.actions {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: center;
-}
-
-// Темная тема
 [data-theme='dark'] {
   .films-table {
     &__cell {
@@ -351,12 +341,14 @@
   }
 
   .status {
+    /* biome-ignore lint/style/noDescendingSpecificity: <для тёмной темы вариации> */
     &--watched {
       background: #2d4a2d;
       color: #a5d6a7;
       border-color: #4caf50;
     }
 
+    /* biome-ignore lint/style/noDescendingSpecificity: <для тёмной темы вариация> */
     &--not-watched {
       background: #4a2d2d;
       color: #ef9a9a;
@@ -365,17 +357,21 @@
   }
 
   .btn {
+    /* biome-ignore lint/style/noDescendingSpecificity: <для тёмной темы вариация> */
     &--delete {
       background: #e53e3e;
 
+      /* biome-ignore lint/style/noDescendingSpecificity: <для тёмной темы вариация> */
       &:hover {
         background: #c53030;
       }
     }
 
+    /* biome-ignore lint/style/noDescendingSpecificity: <для тёмной темы вариация> */
     &--edit {
       background: #718096;
 
+      /* biome-ignore lint/style/noDescendingSpecificity: <для тёмной темы вариация> */
       &:hover {
         background: #4a5568;
       }
@@ -383,7 +379,6 @@
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .actions {
     flex-direction: column;

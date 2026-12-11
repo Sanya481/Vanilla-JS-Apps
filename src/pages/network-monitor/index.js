@@ -1,66 +1,66 @@
-import './message'
-import './styles/main.scss'
-import '@scss/main.scss'
+import './message';
+import './styles/main.scss';
+import '@scss/main.scss';
 
 function sanitize(html) {
-  const el = document.createElement('div')
-  el.innerHTML = html
-  return el.textContent
+  const el = document.createElement('div');
+  el.innerHTML = html;
+  return el.textContent;
 }
 
-let user
+let user;
 
 function setUser(userData) {
-  user = userData
+  user = userData;
 }
 
 function getUser() {
-  return user
+  return user;
 }
 
 async function getFilms() {
-  const user = getUser()
+  const user = getUser();
 
   try {
     const response = await fetch('https://sb-film.skillbox.cc/films', {
       headers: {
         email: user?.email,
       },
-    })
+    });
 
-    const data = await response.json()
+    const data = await response.json();
 
     if (!response.ok) {
       const isNeedAuth = data.errors.some((error) => {
         if (error.location === 'headers' && error.param === 'email') {
-          return true
+          return true;
         }
-        return false
-      })
+        return false;
+      });
 
       if (isNeedAuth) {
-        const err = new Error('Некорректный email')
-        err.name = 'AuthError'
+        const err = new Error('Некорректный email');
+        err.name = 'AuthError';
 
-        throw err
+        throw err;
       }
     }
 
-    return data
+    return data;
   } catch (error) {
     if (error.name === 'AuthError') {
-      throw error
+      throw error;
     }
 
-    console.error(error)
+    console.error(error);
   }
 
-  return []
+  return [];
 }
 
 function renderTopBar(user) {
-  const el = document.createElement('div')
-  el.classList.add('topbar')
+  const el = document.createElement('div');
+  el.classList.add('topbar');
 
   el.innerHTML = `
     <span class="topbar-logo">Фильмотека</span>
@@ -68,49 +68,49 @@ function renderTopBar(user) {
       <div class="user-name">${sanitize(user.name)}</div>
       <div class="user-email">${sanitize(user.email)}</div>
     </div>
-  `
+  `;
 
-  return el
+  return el;
 }
 
 function renderFilms(films) {
-  const el = document.createElement('div')
-  el.classList.add('films')
+  const el = document.createElement('div');
+  el.classList.add('films');
 
   if (films.length === 0) {
-    el.innerText = 'Cписок фильмов пока пуст'
-    return el
+    el.textContent = 'Cписок фильмов пока пуст';
+    return el;
   }
 
   films.forEach((film) => {
-    const filmEl = document.createElement('div')
-    filmEl.classList.add('films-card')
-    filmEl.dataset.watched = film.isWatched
+    const filmEl = document.createElement('div');
+    filmEl.classList.add('films-card');
+    filmEl.dataset.watched = film.isWatched;
 
-    filmEl.textContent = `${film.title} (${film.releaseYear})`
+    filmEl.textContent = `${film.title} (${film.releaseYear})`;
 
-    el.append(filmEl)
-  })
+    el.append(filmEl);
+  });
 
-  return el
+  return el;
 }
 
 function renderGlobalError(message) {
-  const el = document.createElement('div')
+  const el = document.createElement('div');
 
   el.innerHTML = `
     <div class="error">
       <div class="error-title">Упс... Возникла ошибка</div>
       <div class="error-message">${sanitize(message)}</div>
     </error>
-  `
+  `;
 
-  return el
+  return el;
 }
 
 function renderAuthForm(props) {
-  const form = document.createElement('form')
-  form.classList.add('authForm')
+  const form = document.createElement('form');
+  form.classList.add('authForm');
 
   form.innerHTML = `
     <label for="name">Ваше имя</label>
@@ -118,58 +118,57 @@ function renderAuthForm(props) {
     <label for="email">Эл. почта</label>
     <input id="email" type="text" name="email" required="true" placeholder="example@mail.com" />
     <button class="authForm-submit"type="submit">Войти</button>
-  `
+  `;
 
   form.addEventListener('submit', (event) => {
-    event.preventDefault()
+    event.preventDefault();
 
-    const formData = new FormData(form)
-    const formProps = Object.fromEntries(formData)
+    const formData = new FormData(form);
+    const formProps = Object.fromEntries(formData);
 
-    props.onSubmit(formProps)
-  })
+    props.onSubmit(formProps);
+  });
 
-  return form
+  return form;
 }
 
 function initAuth() {
-  const app = document.getElementById('app_network-monitor')
-  app.innerHTML = ''
+  const app = document.getElementById('app_network-monitor');
+  app.innerHTML = '';
 
   app.append(
     renderAuthForm({
       onSubmit: (user) => {
-        setUser(user)
-        initApp()
+        setUser(user);
+        initApp();
       },
-    })
-  )
+    }),
+  );
 }
 
 async function initApp() {
-  const app = document.getElementById('app_network-monitor')
-  app.innerHTML = ''
+  const app = document.getElementById('app_network-monitor');
+  app.innerHTML = '';
 
   try {
-    const user = getUser()
+    const user = getUser();
     if (!user) {
-      initAuth()
-      return
+      initAuth();
+      return;
     }
-    const films = await getFilms()
-    app.append(renderTopBar(user))
-    app.append(renderFilms(films))
+    const films = await getFilms();
+    app.append(renderTopBar(user));
+    app.append(renderFilms(films));
   } catch (error) {
-    console.error(error)
+    console.error(error);
 
-    if ((error.name = 'AuthError')) {
-      initAuth()
-      return
+    if (error.name === 'AuthError') {
+      initAuth();
+      return;
     }
 
-    app.append(renderGlobalError(error.message))
+    app.append(renderGlobalError(error.message));
   }
 }
 
-initApp()
-
+initApp();

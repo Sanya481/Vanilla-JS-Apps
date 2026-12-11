@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -37,7 +37,11 @@
         <nav class="sidebar__nav">
           <ul>
             <li class="sidebar__item">
-              <a href="#" class="sidebar__link active">
+              <a
+                href="./book-store.html"
+                class="sidebar__link active"
+                aria-current="page"
+              >
                 <span>🛒 Книжный магазин</span>
               </a>
             </li>
@@ -66,17 +70,17 @@
                 <span>💳 CardCrafter</span>
               </a>
             </li>
-              <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="film-archive.html" class="sidebar__link">
                 <span>🍿 Фильмотека</span>
               </a>
             </li>
-             <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="network-monitor.html" class="sidebar__link">
                 <span>🔌 Мониторинг сети</span>
               </a>
             </li>
-              <li class="sidebar__item">
+            <li class="sidebar__item">
               <a href="warehouse.html" class="sidebar__link">
                 <span>🚛 Складской учёт</span>
               </a>
@@ -86,7 +90,7 @@
                 <span>⏱️ Promise-loader</span>
               </a>
             </li>
-            <li class="sidebar__item" >
+            <li class="sidebar__item">
               <a href="delivery-tracker.html" class="sidebar__link">
                 <span>🛵 Трекер доставок</span>
               </a>
@@ -95,7 +99,7 @@
           </ul>
         </nav>
         <div class="sidebar__footer">
-          <button class="theme-toggle">🌓</button>
+          <button type="button" class="theme-toggle">🌓</button>
         </div>
       </aside>
 
@@ -109,7 +113,7 @@
             <!-- Поиск и сортировка -->
             <div class="book-store__controls">
               <!-- Поле поиска -->
-              <form class="search" role="search" data-search-form>
+              <form class="search" data-search-form>
                 <label for="book-search" class="search__label visually-hidden"
                   >Поиск книг</label
                 >
@@ -127,6 +131,7 @@
                     height="20"
                     viewBox="0 0 24 24"
                     fill="none"
+                    aria-hidden="true"
                   >
                     <path
                       d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z"
@@ -154,6 +159,7 @@
                       height="20"
                       viewBox="0 0 24 24"
                       fill="none"
+                      aria-hidden="true"
                     >
                       <path
                         d="M5 12H19"
@@ -177,6 +183,7 @@
               <!-- Сортировка -->
               <div class="sort" data-sort>
                 <button
+                  type="button"
                   class="sort__button"
                   aria-expanded="false"
                   aria-haspopup="listbox"
@@ -189,6 +196,7 @@
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
+                    aria-hidden="true"
                   >
                     <path
                       d="M6 9L12 15L18 9"
@@ -199,38 +207,17 @@
                     />
                   </svg>
                 </button>
-                <ul
-                  class="sort__dropdown"
-                  role="listbox"
-                  data-sort-dropdown
-                  hidden
-                >
-                  <li
-                    class="sort__option"
-                    role="option"
-                    data-sort-option="price-asc"
-                  >
+                <ul class="sort__dropdown" data-sort-dropdown hidden>
+                  <li class="sort__option" data-sort-option="price-asc">
                     По цене (дешевые)
                   </li>
-                  <li
-                    class="sort__option"
-                    role="option"
-                    data-sort-option="price-desc"
-                  >
+                  <li class="sort__option" data-sort-option="price-desc">
                     По цене (дорогие)
                   </li>
-                  <li
-                    class="sort__option"
-                    role="option"
-                    data-sort-option="title-asc"
-                  >
+                  <li class="sort__option" data-sort-option="title-asc">
                     По названию (А-Я)
                   </li>
-                  <li
-                    class="sort__option"
-                    role="option"
-                    data-sort-option="title-desc"
-                  >
+                  <li class="sort__option" data-sort-option="title-desc">
                     По названию (Я-А)
                   </li>
                 </ul>
@@ -242,6 +229,7 @@
               <span class="promo__label">🔥 Акция недели</span>
               <div class="promo__buttons">
                 <button
+                  type="button"
                   class="promo__button promo__button--deal"
                   data-promo-cheapest
                   aria-label="Показать самую дешёвую книгу"
@@ -252,6 +240,7 @@
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
+                    aria-hidden="true"
                   >
                     <path
                       d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
@@ -264,6 +253,7 @@
                   <span>Выгодно</span>
                 </button>
                 <button
+                  type="button"
                   class="promo__button promo__button--premium"
                   data-promo-premium
                   aria-label="Показать премиум книгу"
@@ -274,6 +264,7 @@
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
+                    aria-hidden="true"
                   >
                     <path
                       d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
@@ -292,7 +283,11 @@
               <!-- Карточки книги  -->
             </div>
             <!-- Кнопка "Показать ещё" -->
-            <button class="book-catalog__show-more show-more" data-show-more>
+            <button
+              type="button"
+              class="book-catalog__show-more show-more"
+              data-show-more
+            >
               <span class="show-more__text">Показать ещё</span>
               <svg
                 class="show-more__icon"
@@ -301,6 +296,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
                 <path
                   d="M19 9L12 16L5 9"
@@ -366,7 +362,13 @@
                     aria-label="Применить промокод"
                     disabled
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="currentColor"
@@ -402,6 +404,7 @@
                 </div>
               </div>
               <button
+                type="button"
                 class="cart__checkout-btn"
                 data-cart-checkout-btn
                 disabled
@@ -422,12 +425,18 @@
 
       <div class="modal__content" data-modal-content>
         <!-- Кнопка закрытия -->
-        <button class="modal__close" data-modal-close aria-label="Закрыть">
+        <button
+          type="button"
+          class="modal__close"
+          data-modal-close
+          aria-label="Закрыть"
+        >
           <svg
             class="modal__close-icon"
             width="24"
             height="24"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               d="M18 6L6 18M6 6l12 12"
@@ -451,7 +460,7 @@
               Описание книги...
             </p>
             <div class="modal__price">$<span data-modal-price>19.99</span></div>
-            <button class="modal__add-cart" data-add-to-cart>
+            <button type="button" class="modal__add-cart" data-add-to-cart>
               Добавить в корзину
             </button>
           </div>
@@ -489,17 +498,16 @@
               <h3 class="book-card__title">JavaScript: The Good Parts</h3>
               <p class="book-card__author">Douglas Crockford</p>
             </div>
-            <div class="book-card__rating" aria-label="Рейтинг: 4.5 из 5">
+            <div class="book-card__rating">
               ★★★★☆ <span class="book-card__rating-value">4.5</span>
             </div>
             <p class="book-card__description">
               Классическое руководство по сильным сторонам JavaScript.
             </p>
             <div class="book-card__footer">
-              <div class="book-card__price" aria-label="Цена: 19.99 долларов">
-                $19.99
-              </div>
+              <data class="book-card__price" value="19.99"> $19.99 </data>
               <button
+                type="button"
                 class="book-card__button button--primary"
                 aria-label="Добавить в корзину"
                 data-book-id="1"
@@ -536,6 +544,7 @@
           <p class="cart-item__author">Автор книги</p>
           <div class="cart-item__controls">
             <button
+              type="button"
               class="cart-item__button cart-item__button--decrease"
               aria-label="Уменьшить количество"
               data-decrease-qty
@@ -544,6 +553,7 @@
             </button>
             <span class="cart-item__quantity" aria-live="polite">1</span>
             <button
+              type="button"
               class="cart-item__button cart-item__button--increase"
               aria-label="Увеличить количество"
               data-increase-qty
@@ -554,6 +564,7 @@
         </div>
         <div class="cart-item__price">$<span>19.99</span></div>
         <button
+          type="button"
           class="cart-item__remove button--text"
           aria-label="Удалить из корзины"
           data-remove-from-cart

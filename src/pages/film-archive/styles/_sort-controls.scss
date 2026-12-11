@@ -37,31 +37,6 @@
     position: relative;
     overflow: hidden;
 
-    // Эффект при наведении
-    &:hover {
-      border-color: #e94560;
-      color: #e94560;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(233, 69, 96, 0.15);
-
-      &::before {
-        transform: translateX(0);
-      }
-    }
-
-    // Эффект при нажатии
-    &:active {
-      transform: translateY(0);
-      box-shadow: 0 2px 6px rgba(233, 69, 96, 0.1);
-    }
-
-    // Подсветка при фокусе (для доступности)
-    &:focus {
-      outline: none;
-      border-color: #e94560;
-      box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
-    }
-
     // Анимационная полоска снизу
     &::before {
       content: '';
@@ -74,12 +49,37 @@
       transform: translateX(-100%);
       transition: transform 0.3s ease;
     }
+
+    &:hover {
+      border-color: #e94560;
+      color: #e94560;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(233, 69, 96, 0.15);
+
+      &::before {
+        transform: translateX(0);
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(233, 69, 96, 0.1);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #e94560;
+      box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
+    }
   }
 
-  // Специальный стиль для кнопки сброса
   &__btn--reset {
     border-color: #6c757d;
     color: #6c757d;
+
+    &::before {
+      background: #6c757d;
+    }
 
     &:hover {
       border-color: #495057;
@@ -95,14 +95,9 @@
       border-color: #495057;
       box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
     }
-
-    &::before {
-      background: #6c757d;
-    }
   }
 }
 
-// Темная тема
 [data-theme='dark'] {
   .sort-controls {
     &__btn {
@@ -126,6 +121,10 @@
       border-color: #718096;
       color: #a0aec0;
 
+      &::before {
+        background: #718096;
+      }
+
       &:hover {
         border-color: #e2e8f0;
         color: #e2e8f0;
@@ -140,15 +139,10 @@
         border-color: #e2e8f0;
         box-shadow: 0 0 0 3px rgba(160, 174, 192, 0.3);
       }
-
-      &::before {
-        background: #718096;
-      }
     }
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .sort-controls {
     gap: 8px;

@@ -20,7 +20,8 @@
       transparent 100%
     );
     border-radius: 0 0 8px 8px;
-    box-shadow: 0 2px 12px rgba(14, 165, 233, 0.4),
+    box-shadow:
+      0 2px 12px rgba(14, 165, 233, 0.4),
       0 4px 24px rgba(56, 189, 248, 0.3);
   }
 
@@ -117,7 +118,9 @@
     background: rgba(30, 41, 59, 0.9);
     border-color: rgba(100, 116, 139, 0.6);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 20px rgba(56, 189, 248, 0.1);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.15),
+      0 0 20px rgba(56, 189, 248, 0.1);
 
     &::before {
       opacity: 1;
@@ -129,8 +132,9 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #10b981; /* Приятный зелёный */
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6),
+  background: #10b981;
+  box-shadow:
+    0 0 8px rgba(16, 185, 129, 0.6),
     inset 0 1px 1px rgba(255, 255, 255, 0.2);
   position: relative;
 
@@ -156,7 +160,6 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-// Анимации
 @keyframes pulse {
   0%,
   100% {
@@ -169,7 +172,6 @@
   }
 }
 
-// Адаптивность
 @media (max-width: 768px) {
   .page-header {
     &::before {

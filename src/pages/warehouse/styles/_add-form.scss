@@ -1,6 +1,5 @@
 @use './variables' as *;
 
-// Заголовок h1 в header
 header {
   margin-bottom: 40px;
 
@@ -13,7 +12,6 @@ header {
   }
 }
 
-// Контейнер приложения
 .warehouse {
   background: $white;
   border-radius: 20px;
@@ -22,7 +20,6 @@ header {
   backdrop-filter: blur(10px);
 }
 
-// Заголовок h2 над формой
 .warehouse-title {
   text-align: center;
   color: #333;
@@ -33,14 +30,12 @@ header {
   border-bottom: 2px solid #f0f0f0;
 }
 
-// Стили формы
 .warehouse-form {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-// Стили для label с инпутами
 .form-field {
   display: block;
   width: 100%;
@@ -55,20 +50,17 @@ header {
     transition: all 0.3s ease;
     outline: none;
 
-    // Стили для placeholder
     &::placeholder {
       color: #adb5bd;
       font-weight: 300;
     }
 
-    // Эффекты при фокусе
     &:focus {
       border-color: $primary-color;
       box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
       transform: translateY(-2px);
     }
 
-    // Стили для разных типов инпутов
     &[type='number'] {
       &::-webkit-inner-spin-button,
       &::-webkit-outer-spin-button {
@@ -79,7 +71,6 @@ header {
   }
 }
 
-// Адаптивность для мобильных устройств
 @media (max-width: 768px) {
   body {
     padding: 10px;
@@ -111,7 +102,6 @@ header {
   }
 }
 
-// Дополнительные эффекты
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -141,7 +131,12 @@ header {
   }
 }
 
-// Стили для кнопки перехода к таблице
+.mainPage-navigate {
+  animation:
+    slideInUp 0.6s ease-out 0.4s both,
+    gentlePulse 2s ease-in-out 1.5s;
+}
+
 .mainPage-navigate {
   background: linear-gradient(135deg, rgba($white, 0.9), rgba($white, 0.7));
   color: $primary-color;
@@ -157,14 +152,12 @@ header {
   position: relative;
   overflow: hidden;
 
-  // Текст с иконкой
   &::before {
     content: '📋 ';
     font-size: 1.1em;
     transition: transform 0.3s ease;
   }
 
-  // Эффект при наведении
   &:hover {
     background: linear-gradient(
       135deg,
@@ -182,16 +175,13 @@ header {
     }
   }
 
-  // Активное состояние
   &:active {
     transform: translateY(-1px);
     transition: all 0.1s ease;
   }
 
-  // Анимация появления
   animation: slideInUp 0.6s ease-out 0.4s both;
 
-  // Светящийся эффект границ
   &::after {
     content: '';
     position: absolute;
@@ -215,7 +205,6 @@ header {
   }
 }
 
-// Анимация появления кнопки
 @keyframes slideInUp {
   from {
     opacity: 0;
@@ -227,7 +216,6 @@ header {
   }
 }
 
-// Дополнительная анимация пульсации для привлечения внимания
 @keyframes gentlePulse {
   0%,
   100% {
@@ -242,14 +230,6 @@ header {
   }
 }
 
-// Применяем пульсацию только при первом появлении
-.mainPage-navigate {
-  animation:
-    slideInUp 0.6s ease-out 0.4s both,
-    gentlePulse 2s ease-in-out 1.5s;
-}
-
-// Адаптивность для мобильных
 @media (max-width: 768px) {
   .mainPage-navigate {
     padding: 10px 20px;
@@ -262,31 +242,6 @@ header {
   }
 }
 
-// Контейнер для кнопок
-.btn-container {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-
-  // Когда одна кнопка - растягиваем на всю ширину
-  &:has(.btn:only-child) {
-    .btn {
-      width: 100%;
-    }
-  }
-
-  // Когда две кнопки - располагаем рядом
-  &:has(.btn:nth-child(2)) {
-    justify-content: space-between;
-
-    .btn {
-      flex: 1;
-      min-width: 0;
-    }
-  }
-}
-
-// Базовые стили кнопок
 .btn {
   border: none;
   border-radius: $border-radius;
@@ -299,10 +254,8 @@ header {
   letter-spacing: 0.5px;
   position: relative;
 
-  // Анимация появления
   animation: slideInUp 0.6s ease-out;
 
-  // Иконки
   &::before {
     margin-right: 8px;
     font-weight: bold;
@@ -318,7 +271,27 @@ header {
   }
 }
 
-// Основная кнопка
+.btn-container {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+
+  &:has(.btn:only-child) {
+    .btn {
+      width: 100%;
+    }
+  }
+
+  &:has(.btn:nth-child(2)) {
+    justify-content: space-between;
+
+    .btn {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
+
 .btn--primary {
   background: linear-gradient(135deg, #4a6cf7, #3a57e8);
   color: $white;
@@ -329,7 +302,6 @@ header {
   }
 }
 
-// Кнопка отмены
 .btn--secondary {
   background: linear-gradient(135deg, #6c757d, #5a6268);
   color: $white;
@@ -340,7 +312,6 @@ header {
   }
 }
 
-// Конкретные иконки для каждого типа кнопок
 .btn.btn--save::after {
   content: '💾 ';
   margin-left: 10px;
@@ -355,14 +326,13 @@ header {
   margin-left: 10px;
 }
 
-// Адаптивность для мобильных
 @media (max-width: 768px) {
   .btn-container {
     flex-direction: column;
     gap: 0.8rem;
 
     .btn {
-      width: 100% !important;
+      width: 100%;
       padding: 12px 20px;
       font-size: 1rem;
     }

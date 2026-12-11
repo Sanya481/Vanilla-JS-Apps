@@ -1,19 +1,18 @@
-
-import Book1 from './images/book-1.jpg'
-import Book2 from './images/book-2.jpg'
-import Book3 from './images/book-3.jpg'
-import Book4 from './images/book-4.jpg'
-import Book5 from './images/book-5.jpg'
-import Book6 from './images/book-6.jpg'
-import Book7 from './images/book-7.jpg'
-import Book8 from './images/book-8.jpg'
-import Book9 from './images/book-9.jpg'
-import Book10 from './images/book-10.jpg'
-import Book11 from './images/book-11.jpg'
-import Book12 from './images/book-12.jpg'
-import Book13 from './images/book-13.jpg'
-import Book14 from './images/book-14.jpg'
-import Book15 from './images/book-15.jpg'
+import Book1 from './images/book-1.jpg';
+import Book2 from './images/book-2.jpg';
+import Book3 from './images/book-3.jpg';
+import Book4 from './images/book-4.jpg';
+import Book5 from './images/book-5.jpg';
+import Book6 from './images/book-6.jpg';
+import Book7 from './images/book-7.jpg';
+import Book8 from './images/book-8.jpg';
+import Book9 from './images/book-9.jpg';
+import Book10 from './images/book-10.jpg';
+import Book11 from './images/book-11.jpg';
+import Book12 from './images/book-12.jpg';
+import Book13 from './images/book-13.jpg';
+import Book14 from './images/book-14.jpg';
+import Book15 from './images/book-15.jpg';
 
 // Экспортируем массив данных, используя импортированные изображения
 export const booksData = [
@@ -242,4 +241,4 @@ export const booksData = [
     language: 'Русский',
     inStock: true,
   },
-]
+];

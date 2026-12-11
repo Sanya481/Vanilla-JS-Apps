@@ -1,7 +1,7 @@
 .sort {
   position: relative;
   min-width: 220px;
-  font-family: 'Georgia', serif; 
+  font-family: 'Georgia', serif;
 
   &__button {
     display: flex;
@@ -130,7 +130,6 @@
   }
 }
 
-// Анимация
 @keyframes fadeIn {
   from {
     opacity: 0;

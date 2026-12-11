@@ -22,7 +22,7 @@
 }
 
 .message--error {
-  background-color: #dc3545; /* красный */
+  background-color: #dc3545;
   border-left: 4px solid #a71e2a;
   animation: shake 0.5s ease-in-out;
 }
@@ -33,7 +33,7 @@
 }
 
 .message--slow {
-  background-color: #ffc107; /* жёлтый */
+  background-color: #ffc107;
   color: #212529;
   border-left: 4px solid #d39e00;
   animation: bounceDown 0.5s ease-out;
@@ -45,9 +45,11 @@
 }
 
 .message--abort {
-  background-color: #6c757d; /* серый */
+  background-color: #6c757d;
   border-left: 4px solid #495057;
-  animation: slideIn 0.3s ease-out, blink 2s ease-in-out 2;
+  animation:
+    slideIn 0.3s ease-out,
+    blink 2s ease-in-out 2;
 }
 
 .message--abort::before {

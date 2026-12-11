@@ -23,9 +23,9 @@ const createBookCard = ({
   imgSrc,
   price,
 }) => {
-  const bookCard = document.createElement('article')
-  bookCard.className = 'book-card'
-  bookCard.dataset.bookId = id
+  const bookCard = document.createElement('article');
+  bookCard.className = 'book-card';
+  bookCard.dataset.bookId = id;
 
   bookCard.innerHTML = `    
         <div class="book-card__badges">
@@ -37,8 +37,8 @@ const createBookCard = ({
         <div class="book-card__inner">
           <div class="book-card__cover-container">
             <img
-              src=${imgSrc}
-              alt='${title}'
+              src="${imgSrc}"
+              alt="${title}"
               class="book-card__cover"
               width="120"
               height="180"
@@ -70,8 +70,8 @@ const createBookCard = ({
             </div>
           </div>
         </div>      
-    `
-  return bookCard
-}
+    `;
+  return bookCard;
+};
 
-export default createBookCard
+export default createBookCard;

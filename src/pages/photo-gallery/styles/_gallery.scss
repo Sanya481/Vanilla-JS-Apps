@@ -7,41 +7,57 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  align-items: flex-start; /* Важно для разных высот */
+  align-items: flex-start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .gallery-card {
-  flex: 0 1 200px; /* Минимум 200px, но может уменьшаться дальше */
-  min-width: 0; /* Исправляет проблему с переполнением */
-  transition: all 0.3s ease;
-  cursor: pointer;
+  flex: 0 1 200px;
+  min-width: 0;
 
-  /* Для очень маленьких экранов */
   @media (max-width: 480px) {
-    flex-basis: 150px; /* Ещё меньше на мобильных */
+    flex-basis: 150px;
   }
 
-  /* Для больших экранов */
   @media (min-width: 1200px) {
-    flex-basis: 250px; /* Возвращаем к 250px */
+    flex-basis: 250px;
   }
 }
 
-.gallery-card img {
+.gallery-card__trigger {
   width: 100%;
-  height: auto; /* Сохраняем пропорции */
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
   border-radius: 8px;
-  display: block; /* Убираем лишнее пространство снизу */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  object-fit: contain; /* Гарантируем, что изображение не обрезается */
+
+  &:focus-visible {
+    outline: 2px solid #4a6fa5;
+    outline-offset: 2px;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+    object-fit: contain;
+  }
+
+  &:hover img {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  }
 }
 
-.gallery-card:hover img {
-  transform: translateY(-5px) scale(1.02);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-}
-
-/* Оптимизация для очень маленьких карточек */
 @media (max-width: 360px) {
   .gallery-card {
     flex-basis: 120px;
