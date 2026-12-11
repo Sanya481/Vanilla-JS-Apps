@@ -7,7 +7,6 @@
 
 > 🚀 Выполнено в рамках курса **«JavaScript»**  
 > ✨ Профессия «Веб-разработчик на PHP 3.0» от Skillbox  
-> 🎓 [Сертификат по «JavaScript»](public/docs/certificate-javascript.pdf)
 
 **11 самостоятельных мини-приложений на Vanilla JS** — общая навигация, единый SCSS-слой, multi-page сборка на Vite.
 

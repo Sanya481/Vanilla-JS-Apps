@@ -28,3 +28,7 @@ Desktop.ini
 .env
 .env.local
 
+# Lock files (оставляем только pnpm!)
+package-lock.json
+yarn.lock
+

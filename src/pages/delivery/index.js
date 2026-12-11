@@ -8,8 +8,12 @@ if (document.querySelector('[data-delivery-form]')) {
   const totalCoastDelivery = document.querySelector('[data-eco-total-cost]');
   const clearCartBtn = document.querySelector('[data-clear-cart]');
   const ecoEmptyState = document.querySelector('[data-eco-empty-state]');
+  const carbonSavedElement = document.getElementById('carbonSaved');
+  const treesSavedElement = document.getElementById('treesSaved');
 
   const PRICE_MULTIPLIER = 10;
+  const CO2_PER_KM = 200; // грамм CO₂ сэкономлено за 1 км
+  const CO2_PER_TREE = 25000; // грамм CO₂, которое поглощает 1 дерево за год (25 кг)
 
   let totalCoast = 0;
   let cartDelivery = []; // Массив для хранения товаров
@@ -21,6 +25,7 @@ if (document.querySelector('[data-delivery-form]')) {
       cartDelivery = [];
       totalCoast = 0;
       totalCoastDelivery.textContent = `Итого: ${totalCoast} ₽`;
+      updateEcoStats(cartDelivery);
       ecoEmptyState.classList.remove('hide');
       clearCartBtn.disabled = true;
       clearCartBtn.removeEventListener('click', onClearCart);
@@ -50,6 +55,23 @@ if (document.querySelector('[data-delivery-form]')) {
     totalCoastDelivery.textContent = `Итого: ${totalCoast} ₽`;
   };
 
+  const updateEcoStats = (items) => {
+    const totalDistance = items.reduce(
+      (sum, item) => sum + Number(item.itemDistance),
+      0,
+    );
+
+    // Рассчитываем сэкономленный CO₂
+    const carbonSaved = totalDistance * CO2_PER_KM;
+
+    // Рассчитываем эквивалент деревьев (с округлением до 2 знаков)
+    const treesSaved = (carbonSaved / CO2_PER_TREE).toFixed(2);
+
+    // Обновляем DOM
+    carbonSavedElement.textContent = carbonSaved;
+    treesSavedElement.textContent = treesSaved;
+  };
+
   const onItemClick = (evt) => {
     const itemDeleteBtn = evt.target.closest('[data-eco-item-remove]');
 
@@ -66,6 +88,7 @@ if (document.querySelector('[data-delivery-form]')) {
       }
 
       updateTotalCost(cartDelivery);
+      updateEcoStats(cartDelivery);
     }
   };
 
@@ -88,6 +111,7 @@ if (document.querySelector('[data-delivery-form]')) {
     // Добавляем товар в корзину и обновляем общую стоимость
     cartDelivery.push({ ...item, cost, id });
     updateTotalCost(cartDelivery);
+    updateEcoStats(cartDelivery);
 
     // Показываем/скрываем блок пустого состояния
     if (cartDelivery.length !== 0) {
@@ -128,22 +152,3 @@ if (document.querySelector('[data-delivery-form]')) {
   ecoListItems.addEventListener('click', onItemClick);
   deliveryForm.addEventListener('submit', handleDeliveryFormSubmit);
 }
-
-/*
-*FormData - это встроенный в JavaScript объект, который позволяет легко собирать и отправлять данные HTML-форм, включая файлы, через AJAX.
-
-*Атрибут enctype:
-enctype="multipart/form-data" нужен ТОЛЬКО если форма содержит загрузку файлов (<input type="file">)
-
-стоимость доставки = (вес товара * расстояние доставки)/10
-
-*Как устроен filter()?
-const newArray = originalArray.filter((element, index, array) => {
-  return условие; // true — оставить элемент, false — удалить
-});
-
-element — текущий элемент массива.
-index (опционально) — его индекс.
-array (опционально) — исходный массив.
-Возвращает новый массив, где только элементы, для которых условие вернуло true.
-*/
